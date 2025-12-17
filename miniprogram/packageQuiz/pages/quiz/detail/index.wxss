@@ -1,0 +1,260 @@
+/* pages/quiz/detail/index.wxss */
+.container {
+  background-color: #f8f8f8;
+  min-height: 100vh;
+}
+
+/* 加载中 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80vh;
+  color: #999;
+}
+
+.loading-container .iconfont {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+  animation: spin 1s linear infinite;
+}
+
+.loading-text {
+  font-size: 28rpx;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 题库详情 */
+.quiz-detail {
+  padding-bottom: 120rpx;
+}
+
+/* 封面区域 */
+.cover-section {
+  position: relative;
+  width: 100%;
+  height: 400rpx;
+  margin-bottom: 30rpx;
+}
+
+.cover-image {
+  width: 100%;
+  height: 100%;
+}
+
+.cover-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 30rpx;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+  color: #fff;
+}
+
+.quiz-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+}
+
+.difficulty-badge {
+  display: inline-block;
+  padding: 6rpx 20rpx;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+}
+
+.difficulty-badge.easy {
+  background-color: rgba(76, 175, 80, 0.9);
+}
+
+.difficulty-badge.medium {
+  background-color: rgba(255, 193, 7, 0.9);
+}
+
+.difficulty-badge.hard {
+  background-color: rgba(244, 67, 54, 0.9);
+}
+
+/* 信息区域 */
+.info-section {
+  display: flex;
+  flex-wrap: wrap;
+  background-color: #fff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  width: 50%;
+  margin-bottom: 20rpx;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.info-item .iconfont {
+  margin-right: 10rpx;
+  color: #3598DB;
+}
+
+/* 描述区域 */
+.description-section,
+.topics-section,
+.progress-section,
+.recommend-section {
+  background-color: #fff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.description-text {
+  font-size: 28rpx;
+  line-height: 1.6;
+  color: #666;
+}
+
+/* 主题标签 */
+.topics-list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.topic-tag {
+  padding: 8rpx 20rpx;
+  background-color: #f0f7ff;
+  color: #3598DB;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  margin-right: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+/* 进度区域 */
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.continue-text {
+  color: #3598DB;
+}
+
+.progress-bar {
+  height: 12rpx;
+  background-color: #f0f0f0;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: #3598DB;
+  transition: width 0.3s ease;
+}
+
+/* 推荐区域 */
+.recommend-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.recommend-title {
+  display: flex;
+  align-items: center;
+  font-size: 30rpx;
+  color: #333;
+}
+
+.recommend-title .iconfont {
+  margin-right: 12rpx;
+  color: #3598DB;
+}
+
+.recommend-section .icon-arrow-right {
+  color: #999;
+  font-size: 28rpx;
+}
+
+/* 错误状态 */
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80vh;
+  color: #999;
+}
+
+.error-state .iconfont {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+  color: #f44336;
+}
+
+.error-text {
+  font-size: 28rpx;
+  margin-bottom: 30rpx;
+}
+
+.retry-btn {
+  background-color: #3598DB;
+  color: #fff;
+}
+
+/* 底部操作栏 */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx;
+  background-color: #fff;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.start-btn {
+  background-color: #3598DB;
+  color: #fff;
+  font-size: 32rpx;
+  padding: 28rpx 0;
+  border-radius: 44rpx;
+}
+
+.start-btn:active {
+  background-color: #2980b9;
+}
+
+/* 响应式调整 */
+@media screen and (max-width: 320px) {
+  .cover-section {
+    height: 300rpx;
+  }
+  
+  .info-item {
+    width: 100%;
+  }
+  
+  .quiz-title {
+    font-size: 36rpx;
+  }
+}

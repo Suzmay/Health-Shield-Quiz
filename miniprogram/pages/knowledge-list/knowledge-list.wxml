@@ -1,0 +1,4 @@
+<!-- pages/knowledge-list/knowledge-list.wxml -->
+<view class="redirecting">
+  <text>正在进入知识页面...</text>
+</view>

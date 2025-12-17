@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "肿瘤防治知识",
+  "navigationBarBackgroundColor": "#3598DB",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#f5f5f5",
+  "backgroundTextStyle": "dark"
+}

@@ -1,0 +1,212 @@
+<!--packageGame/pages/game/battle-play/battle-play.wxml-->
+<view class="battle-container">
+  <!-- 顶部对战信息栏 -->
+  <view class="battle-header">
+    <view class="header-left">
+      <image class="back-icon" bindtap="exitBattle" src="/image/back.png"></image>
+      <text class="battle-title">实时对战</text>
+    </view>
+    <view class="header-center" wx:if="!isGameEnd">
+      <text class="question-count">{{currentQuestionIndex + 1}}/{{totalQuestions}}</text>
+    </view>
+    <view class="header-center" wx:else>
+      <text class="game-status">{{isWin ? '胜利' : '失败'}}</text>
+    </view>
+    <view class="header-right">
+      <view class="countdown-container" wx:if="!isGameEnd">
+        <text class="countdown-label">剩余时间</text>
+        <text class="countdown-time">{{countdownTime}}s</text>
+      </view>
+      <view class="header-actions">
+        <image class="share-icon" bindtap="shareBattle" src="/image/share.png"></image>
+      </view>
+    </view>
+  </view>
+
+  <!-- 对战信息和状态 -->
+  <view class="battle-status-section" wx:if="!isGameEnd">
+    <view class="battle-mode">
+      <text class="mode-text">{{mode === 'normal' ? '普通模式' : '专家模式'}}</text>
+    </view>
+    <view class="battle-tips">
+      <text class="tips-text">{{currentTips}}</text>
+    </view>
+  </view>
+
+  <!-- 玩家信息展示区 -->
+  <view class="players-section">
+    <!-- 对手信息 -->
+    <view class="opponent-info">
+      <view class="player-card">
+        <view class="player-header">
+          <image class="player-avatar" src="{{opponentInfo.avatar || '/image/default-avatar.png'}}"></image>
+          <view class="player-basic-info">
+            <text class="player-nickname">{{opponentInfo.nickname || '对手'}}</text>
+            <view class="player-stats">
+              <text class="player-level">等级 {{opponentInfo.level || 1}}</text>
+              <text class="player-winrate">胜率 {{opponentInfo.winRate || 50}}%</text>
+            </view>
+          </view>
+        </view>
+        <view class="player-score-section">
+          <text class="score-label">得分</text>
+          <text class="score-value">{{opponentScore}}</text>
+          <view class="opponent-status" wx:if="opponentAnswerStatus !== ''">
+            <image wx:if="opponentAnswerStatus === 'correct'" class="answer-status-icon" src="/image/correct.png"></image>
+            <image wx:elif="opponentAnswerStatus === 'wrong'" class="answer-status-icon" src="/image/wrong.png"></image>
+            <image wx:else class="answer-status-icon" src="/image/thinking.png"></image>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 对战分隔线 -->
+    <view class="battle-divider">
+      <view class="divider-line"></view>
+      <view class="vs-icon">VS</view>
+      <view class="divider-line"></view>
+    </view>
+
+    <!-- 我的信息 -->
+    <view class="my-info">
+      <view class="player-card">
+        <view class="player-header">
+          <image class="player-avatar" src="{{userInfo.avatar || '/image/default-avatar.png'}}"></image>
+          <view class="player-basic-info">
+            <text class="player-nickname">{{userInfo.nickname || '我'}}</text>
+            <view class="player-stats">
+              <text class="player-level">等级 {{userInfo.level || 1}}</text>
+              <text class="player-winrate">胜率 {{userInfo.winRate || 50}}%</text>
+            </view>
+          </view>
+        </view>
+        <view class="player-score-section">
+          <text class="score-label">得分</text>
+          <text class="score-value">{{userScore}}</text>
+          <view class="my-status" wx:if="myAnswerStatus !== ''">
+            <image wx:if="myAnswerStatus === 'correct'" class="answer-status-icon" src="/image/correct.png"></image>
+            <image wx:elif="myAnswerStatus === 'wrong'" class="answer-status-icon" src="/image/wrong.png"></image>
+            <image wx:else class="answer-status-icon" src="/image/thinking.png"></image>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 游戏内容区域 -->
+  <view class="game-content-section" wx:if="!isGameEnd">
+    <!-- 题目展示 -->
+    <view class="question-section">
+      <view class="question-header">
+        <text class="question-type">{{currentQuestion.type || '单选题'}}</text>
+        <text class="question-score">分值：{{currentQuestion.score || 10}}</text>
+      </view>
+      <view class="question-content">
+        <text class="question-text">{{currentQuestion.question || '加载题目中...'}}</text>
+      </view>
+      
+      <!-- 图片题目 -->
+      <view class="question-image" wx:if="currentQuestion.image">
+        <image src="{{currentQuestion.image}}" mode="aspectFit"></image>
+      </view>
+
+      <!-- 选项列表 -->
+      <view class="options-section">
+        <view 
+          wx:for="{{currentQuestion.options}}" 
+          wx:key="index"
+          class="option-item {{selectedOption === index ? 'selected' : ''}} {{isAnswered ? (index === correctAnswerIndex ? 'correct' : (selectedOption === index ? 'wrong' : '')) : ''}}"
+          bindtap="selectOption"
+          data-index="{{index}}"
+          wx:if="!isAnswered">
+          <view class="option-label">{{String.fromCharCode(65 + index)}}</view>
+          <text class="option-content">{{item}}</text>
+        </view>
+        <view 
+          wx:for="{{currentQuestion.options}}" 
+          wx:key="index"
+          class="option-item {{index === correctAnswerIndex ? 'correct' : (selectedOption === index ? 'wrong' : '')}}"
+          wx:else>
+          <view class="option-label">{{String.fromCharCode(65 + index)}}</view>
+          <text class="option-content">{{item}}</text>
+        </view>
+      </view>
+
+      <!-- 答案解析，答题后显示 -->
+      <view class="answer-explanation" wx:if="isAnswered">
+        <view class="explanation-header">
+          <text class="explanation-title">答案解析</text>
+        </view>
+        <text class="explanation-content">{{currentQuestion.explanation || '暂无解析'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="battle-footer" wx:if="!isGameEnd">
+    <view class="action-buttons">
+      <button 
+        class="action-btn surrender-btn" 
+        bindtap="surrenderGame"
+        disabled="{{isAnswered}}">
+        投降
+      </button>
+      <button 
+        class="action-btn submit-btn" 
+        bindtap="submitAnswer"
+        disabled="{{selectedOption === -1 || isAnswered || countdownTime <= 0}}">
+        提交答案
+      </button>
+    </view>
+    <button 
+      class="next-btn" 
+      bindtap="nextQuestion"
+      wx:if="isAnswered && !isLastQuestion">
+      下一题
+    </button>
+  </view>
+
+  <!-- 游戏结果弹窗 -->
+  <view class="result-modal" wx:if="isGameEnd">
+    <view class="result-content">
+      <view class="result-header">
+        <image wx:if="isWin" class="result-icon" src="/image/victory.png"></image>
+        <image wx:else class="result-icon" src="/image/defeat.png"></image>
+        <text class="result-title">{{isWin ? '胜利！' : '失败！'}}</text>
+      </view>
+      
+      <view class="result-stats">
+        <view class="stats-row">
+          <text class="stats-label">最终得分</text>
+          <text class="stats-value">{{userScore}} : {{opponentScore}}</text>
+        </view>
+        <view class="stats-row">
+          <text class="stats-label">答对题目</text>
+          <text class="stats-value">{{correctCount}} / {{totalQuestions}}</text>
+        </view>
+        <view class="stats-row">
+          <text class="stats-label">平均答题时间</text>
+          <text class="stats-value">{{averageAnswerTime}}秒</text>
+        </view>
+      </view>
+
+      <view class="result-actions">
+        <button class="result-btn share-btn" bindtap="shareResult">分享战绩</button>
+        <button class="result-btn restart-btn" bindtap="restartGame">再来一局</button>
+        <button class="result-btn exit-btn" bindtap="exitToLobby">返回大厅</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 投降确认弹窗 -->
+  <view class="confirm-modal" wx:if="showSurrenderConfirm">
+    <view class="confirm-content">
+      <text class="confirm-title">确认投降？</text>
+      <text class="confirm-message">投降将被记录为失败，是否继续？</text>
+      <view class="confirm-actions">
+        <button class="confirm-btn cancel-btn" bindtap="cancelSurrender">取消</button>
+        <button class="confirm-btn confirm-btn" bindtap="confirmSurrender">确认</button>
+      </view>
+    </view>
+  </view>
+</view>

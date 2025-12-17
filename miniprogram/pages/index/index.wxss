@@ -1,0 +1,422 @@
+.container {
+  padding-bottom: 60rpx;
+  background-color: #f8f8f8;
+  position: relative;
+}
+
+/* 顶部banner样式 */
+.banner {
+  position: relative;
+  height: 300rpx;
+  overflow: hidden;
+  margin-bottom: 30rpx;
+  border-radius: 0 0 30rpx 30rpx;
+  box-shadow: 0 5rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.banner-image {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.3s ease;
+  animation: bannerScale 10s infinite alternate;
+}
+
+@keyframes bannerScale {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+}
+
+.banner-text {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 30rpx;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%);
+}
+
+.banner-title {
+  display: block;
+  color: #ffffff;
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.banner-subtitle {
+  display: block;
+  color: #ffffff;
+  font-size: 28rpx;
+  opacity: 0.9;
+}
+
+/* 功能入口样式 */
+.function-area {
+  background-color: #ffffff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.function-grid {
+  display: flex;
+  justify-content: space-around;
+}
+
+.function-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 22%;
+  transition: transform 0.2s ease;
+}
+
+.function-item-hover {
+  transform: translateY(-5rpx);
+}
+
+.function-icon {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+  background-size: 60rpx 60rpx;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.function-item-hover .function-icon {
+  box-shadow: 0 5rpx 20rpx rgba(0, 0, 0, 0.15);
+}
+
+.function-circle {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 70%);
+  top: 0;
+  left: 0;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+
+.quiz-icon {
+  background-color: #e3f2fd;
+}
+
+.knowledge-icon {
+  background-color: #e8f5e9;
+}
+
+.battle-icon {
+  background-color: #fff3e0;
+}
+
+.ranking-icon {
+  background-color: #f3e5f5;
+}
+
+.function-name {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #333;
+}
+
+
+
+/* 通用区域标题样式 */
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 30rpx 20rpx 60rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  background-color: #ffffff;
+  margin-bottom: 10rpx;
+  border-radius: 20rpx 20rpx 0 0;
+  position: relative;
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 30rpx;
+  top: 25rpx;
+  width: 8rpx;
+  height: 28rpx;
+  background-color: #3598DB;
+  border-radius: 4rpx;
+}
+
+.more-btn {
+  font-size: 28rpx;
+  color: #3598DB;
+  font-weight: normal;
+}
+
+/* 推荐题目样式 */
+.recommend-area {
+  margin-bottom: 20rpx;
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+  overflow: visible;
+  padding-bottom: 10rpx;
+}
+
+.quiz-list {
+  padding: 0 30rpx 30rpx;
+  min-height: 450rpx;
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.quiz-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: visible;
+  min-height: 120rpx;
+}
+
+.quiz-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6rpx;
+  height: 0;
+  background-color: #3598DB;
+  transition: height 0.3s ease;
+}
+
+.quiz-item-hover {
+  transform: translateX(10rpx);
+  background-color: #fafafa;
+}
+
+.quiz-item-hover::before {
+  height: 100%;
+}
+
+.quiz-item-hover .quiz-info {
+  padding-left: 15rpx;
+}
+
+.quiz-info {
+  flex: 1;
+  transition: padding-left 0.2s ease;
+}
+
+.quiz-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 28rpx;
+  color: #333333;
+  margin-bottom: 10rpx;
+}
+
+.quiz-meta {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.start-btn, .restart-btn {
+  width: 140rpx;
+  text-align: center;
+  padding: 10rpx 0;
+  color: #ffffff;
+  border-radius: 18rpx;
+  font-size: 26rpx;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.start-btn {
+  background-color: #3598DB;
+  box-shadow: 0 2rpx 10rpx rgba(53, 152, 219, 0.2);
+}
+
+.quiz-item-hover .start-btn {
+  background-color: #2980b9;
+  transform: scale(1.05);
+  box-shadow: 0 4rpx 15rpx rgba(53, 152, 219, 0.3);
+}
+
+.quiz-item-hover .restart-btn {
+  background-color: #F57C00;
+  transform: scale(1.05);
+  box-shadow: 0 4rpx 15rpx rgba(255, 152, 0, 0.3);
+}
+
+/* 知识精选样式 */
+.knowledge-area {
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+  padding: 20rpx 0;
+  overflow: visible;
+}
+
+.knowledge-list {
+  display: flex;
+  justify-content: space-between;
+  padding: 20rpx 30rpx 30rpx;
+  flex-wrap: wrap;
+}
+
+.knowledge-item {
+  width: 31%;
+  margin-bottom: 25rpx;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.knowledge-item-hover {
+  transform: translateY(-8rpx);
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.knowledge-card {
+  background-color: #ffffff;
+  border-radius: 15rpx;
+  overflow: visible;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.3s ease;
+  padding-bottom: 15rpx;
+}
+
+.knowledge-item-hover .knowledge-card {
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.15);
+}
+
+.knowledge-image {
+  width: 100%;
+  height: 180rpx;
+  border-radius: 15rpx 15rpx 0 0;
+  margin-bottom: 10rpx;
+  transition: transform 0.5s ease;
+}
+
+.knowledge-item-hover .knowledge-image {
+  transform: scale(1.05);
+}
+
+.knowledge-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 26rpx;
+  color: #333333;
+  padding: 0 15rpx 5rpx;
+}
+
+/* 空状态样式 */
+.empty-state {
+  text-align: center;
+  padding: 60rpx 0;
+  color: #999999;
+  font-size: 28rpx;
+}
+
+/* 加载提示样式 */
+.loading-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.loading-content {
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  text-align: center;
+  min-width: 280rpx;
+}
+
+.loading-spinner {
+  width: 50rpx;
+  height: 50rpx;
+  border: 6rpx solid #f3f3f3;
+  border-top: 6rpx solid #3598DB;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20rpx;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  color: #666666;
+  font-size: 28rpx;
+}
+
+/* 已作答题目样式 */
+.answered-badge {
+  display: inline-block;
+  background-color: #4CAF50;
+  color: white;
+  padding: 2rpx 12rpx;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  margin-right: 8rpx;
+  vertical-align: middle;
+}
+
+.score-text {
+  color: #666;
+  font-size: 28rpx;
+  margin-left: 10rpx;
+}
+
+/* 重新答题按钮样式 */
+.restart-btn {
+  background-color: #FF9800;
+  box-shadow: 0 2rpx 10rpx rgba(255, 152, 0, 0.2);
+}
+
+.start-btn:active, .restart-btn:active {
+  transform: scale(0.95);
+}

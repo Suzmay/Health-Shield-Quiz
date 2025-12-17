@@ -1,0 +1,290 @@
+/* pages/quiz/history/index.wxss */
+.container {
+  padding: 20rpx;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+/* 页面标题 */
+.page-header {
+  padding: 30rpx 0;
+  margin-bottom: 20rpx;
+}
+
+.page-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+}
+
+/* 加载状态 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 6rpx solid #e0e0e0;
+  border-top: 6rpx solid #07c160;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20rpx;
+}
+
+.loading-spinner.small {
+  width: 40rpx;
+  height: 40rpx;
+  border-width: 4rpx;
+}
+
+.loading-text {
+  color: #666;
+  font-size: 32rpx;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 空状态 */
+.empty-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 160rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-text {
+  font-size: 36rpx;
+  color: #999;
+  margin-bottom: 40rpx;
+}
+
+.go-quiz-button {
+  width: 400rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  background-color: #07c160;
+  color: #fff;
+  border-radius: 12rpx;
+}
+
+/* 历史记录列表 */
+.history-list {
+  margin-bottom: 20rpx;
+}
+
+.history-item {
+  background-color: #fff;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.history-item:active {
+  transform: scale(0.98);
+}
+
+/* 头部信息 */
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.quiz-info {
+  flex: 1;
+}
+
+.quiz-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.quiz-date {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.result-badge {
+  padding: 6rpx 20rpx;
+  border-radius: 16rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+.result-badge.passed {
+  background-color: #e6f7ef;
+  color: #07c160;
+}
+
+.result-badge.failed {
+  background-color: #fff1f0;
+  color: #f5222d;
+}
+
+/* 成绩信息 */
+.score-section {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding: 20rpx 0;
+  border-top: 2rpx solid #f0f0f0;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.score-container {
+  display: flex;
+  align-items: baseline;
+  margin-right: 40rpx;
+}
+
+.score-number {
+  font-size: 60rpx;
+  font-weight: bold;
+  color: #07c160;
+}
+
+.score-unit {
+  font-size: 32rpx;
+  color: #666;
+  margin-left: 4rpx;
+}
+
+.stats-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 4rpx;
+}
+
+.stat-value {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.stat-divider {
+  width: 2rpx;
+  height: 40rpx;
+  background-color: #e0e0e0;
+  margin: 0 30rpx;
+}
+
+/* 操作按钮 */
+.action-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16rpx;
+}
+
+.detail-button,
+.retry-button {
+  height: 72rpx;
+  line-height: 72rpx;
+  font-size: 28rpx;
+  padding: 0 30rpx;
+}
+
+.detail-button {
+  background-color: #fff;
+  color: #00b8d9;
+  border: 2rpx solid #00b8d9;
+}
+
+.retry-button {
+  background-color: #07c160;
+  color: #fff;
+}
+
+/* 加载更多 */
+.load-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30rpx;
+  color: #999;
+}
+
+.load-more-text {
+  font-size: 28rpx;
+  margin-left: 10rpx;
+}
+
+/* 没有更多数据 */
+.no-more {
+  text-align: center;
+  padding: 30rpx;
+  color: #999;
+}
+
+.no-more-text {
+  font-size: 28rpx;
+}
+
+/* 底部操作 */
+.bottom-actions {
+  padding: 20rpx 0;
+}
+
+.back-list-button {
+  height: 96rpx;
+  line-height: 96rpx;
+  font-size: 32rpx;
+  border-radius: 12rpx;
+  background-color: #fff;
+  color: #666;
+  border: 2rpx solid #e0e0e0;
+}
+
+/* 响应式调整 */
+@media (max-width: 375rpx) {
+  .score-number {
+    font-size: 50rpx;
+  }
+  
+  .quiz-title {
+    font-size: 32rpx;
+  }
+  
+  .stat-value {
+    font-size: 28rpx;
+  }
+  
+  .stat-divider {
+    margin: 0 20rpx;
+  }
+}

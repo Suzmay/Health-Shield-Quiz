@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "答题列表",
+  "navigationBarBackgroundColor": "#3598DB",
+  "navigationBarTextStyle": "white",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#f8f8f8",
+  "backgroundTextStyle": "dark"
+}

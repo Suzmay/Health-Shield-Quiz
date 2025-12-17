@@ -1,0 +1,14 @@
+{
+  "name": "toggle-favorite",
+  "version": "1.0.0",
+  "description": "处理收藏操作的云函数",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "wx-server-sdk": "~2.15.0"
+  }
+}

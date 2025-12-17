@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "题库详情",
+  "navigationBarBackgroundColor": "#3598DB",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#f8f8f8",
+  "backgroundTextStyle": "dark",
+  "enablePullDownRefresh": true
+}

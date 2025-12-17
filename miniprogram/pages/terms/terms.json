@@ -1,0 +1,9 @@
+{
+  "navigationBarBackgroundColor": "#3598DB",
+  "navigationBarTextStyle": "white",
+  "navigationBarTitleText": "用户协议",
+  "backgroundColor": "#f8f8f8",
+  "backgroundTextStyle": "dark",
+  "enablePullDownRefresh": false,
+  "disableScroll": false
+}

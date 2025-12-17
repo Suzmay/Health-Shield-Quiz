@@ -1,0 +1,152 @@
+<view class="container">
+  <!-- 用户信息区域 -->
+  <view class="user-info-section" bindtap="navigateToUserDetail">
+    <image class="avatar" src="{{userInfo.avatar || '/image/avatar_default.png'}}"></image>
+    <view class="user-info">
+      <view class="user-name-row">
+        <text class="user-name">{{userInfo.nickname || '未登录'}}</text>
+        <image wx:if="{{userInfo.level}}" class="level-badge" src="/image/level_badge.png"></image>
+        <text wx:if="{{userInfo.level}}" class="level-text">Lv.{{userInfo.level}}</text>
+      </view>
+      <text class="user-desc">{{userInfo.levelTitle || '新手小白'}}</text>
+      <text class="user-signature">{{userInfo.signature || '这个人很懒，还没有设置签名'}}</text>
+    </view>
+    <image class="arrow" src="/image/arrow_right.png"></image>
+  </view>
+  
+  <!-- 等级进度条 -->
+  <view class="level-progress-section" wx:if="{{isLoggedIn}}">
+    <view class="progress-header">
+      <text class="progress-title">等级进度</text>
+      <text class="progress-info">{{userStats.points}}分 / 升级还需{{pointsToNextLevel || '0'}}分</text>
+    </view>
+    <view class="progress-bar">
+      <view class="progress-fill" style="width:{{progressPercentage}}%"></view>
+    </view>
+    <view class="progress-percentage">{{progressPercentage}}%</view>
+  </view>
+
+  <!-- 积分和等级信息 -->
+  <view class="score-section">
+    <view class="score-item">
+      <text class="score-value">{{userStats.totalScore || 0}}</text>
+      <text class="score-label">积分</text>
+    </view>
+    <view class="divider"></view>
+    <view class="score-item">
+      <text class="score-value">{{userStats.correctAnswers || 0}}</text>
+      <text class="score-label">答对题数</text>
+    </view>
+    <view class="divider"></view>
+    <view class="score-item">
+      <text class="score-value">{{userStats.totalQuestions || 0}}</text>
+      <text class="score-label">参与次数</text>
+    </view>
+  </view>
+  
+  <!-- 签到区域 -->
+  <view class="checkin-section" wx:if="{{isLoggedIn}}">
+    <button 
+      class="checkin-btn {{hasCheckedToday ? 'checked' : ''}}" 
+      bindtap="doCheckin"
+      disabled="{{hasCheckedToday}}"
+    >
+      <text wx:if="{{!hasCheckedToday}}" class="checkin-icon">📅</text>
+      <text wx:else class="checkin-icon">✅</text>
+      <text wx:if="{{!hasCheckedToday}}" class="checkin-text">每日签到 +积分</text>
+      <text wx:else class="checkin-text">今日已签到</text>
+      <text class="checkin-streak">连续{{userStats.consecutiveDays || 0}}天</text>
+    </button>
+  </view>
+
+  <!-- 游戏化功能菜单 -->
+  <view class="menu-section">
+    <!-- 排行榜 -->
+    <view class="menu-item" bindtap="navigateToRanking">
+      <view class="menu-left">
+        <view class="menu-icon ranking-icon"></view>
+        <text class="menu-text">排行榜</text>
+      </view>
+      <image class="menu-arrow" src="/image/arrow_right.png"></image>
+    </view>
+
+    <!-- 成就系统 -->
+    <view class="menu-item" bindtap="navigateToAchievements">
+      <view class="menu-left">
+        <view class="menu-icon achievement-icon"></view>
+        <text class="menu-text">我的成就</text>
+      </view>
+      <image class="menu-arrow" src="/image/arrow_right.png"></image>
+    </view>
+    
+    <!-- 学习统计 -->
+    <view class="menu-item" bindtap="navigateToStudyStats">
+      <view class="menu-left">
+        <view class="menu-icon stats-icon"></view>
+        <text class="menu-text">学习统计</text>
+      </view>
+      <image class="menu-arrow" src="/image/arrow_right.png"></image>
+    </view>
+  </view>
+  
+  <!-- 学习功能菜单 -->
+  <view class="menu-section">
+    <!-- 答题记录 -->
+    <view class="menu-item" bindtap="navigateToQuizHistory">
+      <view class="menu-left">
+        <view class="menu-icon history-icon"></view>
+        <text class="menu-text">答题记录</text>
+      </view>
+      <image class="menu-arrow" src="/image/arrow_right.png"></image>
+    </view>
+
+    <!-- 收藏知识 -->
+    <view class="menu-item" bindtap="navigateToFavorites">
+      <view class="menu-left">
+        <view class="menu-icon favorite-icon"></view>
+        <text class="menu-text">收藏知识</text>
+      </view>
+      <image class="menu-arrow" src="/image/arrow_right.png"></image>
+    </view>
+  </view>
+
+  <!-- 设置和帮助 -->
+  <view class="menu-section">
+    <!-- 设置 -->
+    <view class="menu-item" bindtap="navigateToSettings">
+      <view class="menu-left">
+        <view class="menu-icon setting-icon"></view>
+        <text class="menu-text">设置</text>
+      </view>
+      <image class="menu-arrow" src="/image/arrow_right.png"></image>
+    </view>
+
+    <!-- 帮助中心 -->
+    <view class="menu-item" bindtap="navigateToHelp">
+      <view class="menu-left">
+        <view class="menu-icon help-icon"></view>
+        <text class="menu-text">帮助中心</text>
+      </view>
+      <image class="menu-arrow" src="/image/arrow_right.png"></image>
+    </view>
+
+    <!-- 关于我们 -->
+    <view class="menu-item" bindtap="navigateToAbout">
+      <view class="menu-left">
+        <view class="menu-icon about-icon"></view>
+        <text class="menu-text">关于我们</text>
+      </view>
+      <image class="menu-arrow" src="/image/arrow_right.png"></image>
+    </view>
+  </view>
+
+  <!-- 退出登录按钮 -->
+  <button wx:if="{{userInfo.id}}" class="logout-btn" bindtap="logout">退出登录</button>
+
+  <!-- 登录提示 -->
+  <view wx:else class="login-tip">
+    <text>请先</text>
+    <text class="login-link" bindtap="navigateToLogin">登录</text>
+    <text>以使用更多功能</text>
+  </view>
+</view>

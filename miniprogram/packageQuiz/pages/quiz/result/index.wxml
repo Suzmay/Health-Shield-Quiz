@@ -1,0 +1,65 @@
+<!-- pages/quiz/result/index.wxml -->
+<view class="result-container">
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <text class="loading-text">结果加载中...</text>
+  </view>
+
+  <!-- 结果内容 -->
+  <view wx:else class="result-content">
+    <!-- 标题 -->
+    <view class="quiz-title">{{quizInfo?.title || '答题结果'}}</view>
+
+    <!-- 分数卡片 -->
+    <view class="score-card">
+      <view class="score-circle">
+        <text class="score-number" style="color: {{encouragement.color}};">{{score}}</text>
+        <text class="score-label">分</text>
+      </view>
+      
+      <view class="result-status">
+        <text class="status-text" style="color: {{score >= 60 ? '#07c160' : '#ff4d4f'}};">
+          {{score >= 60 ? '恭喜通过' : '未通过'}}
+        </text>
+      </view>
+    </view>
+
+    <!-- 鼓励语 -->
+    <view class="encouragement-section">
+      <text class="encouragement-icon">{{encouragement.icon}}</text>
+      <text class="encouragement-title">{{encouragement.title}}</text>
+      <text class="encouragement-content">{{encouragement.content}}</text>
+    </view>
+
+    <!-- 详细统计 -->
+    <view class="stats-container">
+      <view class="stat-item">
+        <text class="stat-label">答对题数</text>
+        <text class="stat-value correct">{{quizInfo?.correctCount || 0}}</text>
+      </view>
+      <view class="stat-divider">|</view>
+      <view class="stat-item">
+        <text class="stat-label">总题数</text>
+        <text class="stat-value">{{quizInfo?.totalQuestions || 0}}</text>
+      </view>
+      <view class="stat-divider">|</view>
+      <view class="stat-item">
+        <text class="stat-label">用时</text>
+        <text class="stat-value">{{formatTime(quizInfo?.timeUsed || 0)}}</text>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button class="retry-btn" type="primary" bindtap="retryQuiz">
+        重新答题
+      </button>
+      <button class="list-btn" bindtap="backToList">
+        查看更多题目
+      </button>
+      <button class="home-btn" bindtap="backToHome">
+        返回首页
+      </button>
+    </view>
+  </view>
+</view>

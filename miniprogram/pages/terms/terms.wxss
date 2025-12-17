@@ -1,0 +1,101 @@
+/* pages/terms/terms.wxss */
+.container {
+  background-color: #f8f8f8;
+  min-height: 100vh;
+}
+
+.header {
+  background-color: #ffffff;
+  padding: 40rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 10rpx;
+}
+
+.subtitle {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+.content {
+  padding: 30rpx 40rpx;
+  height: calc(100vh - 180rpx);
+}
+
+.section {
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #3598DB;
+  margin-bottom: 20rpx;
+  padding-bottom: 10rpx;
+  border-bottom: 2rpx solid #e0e0e0;
+}
+
+.section-content {
+  font-size: 28rpx;
+  line-height: 1.8;
+  color: #666666;
+}
+
+.paragraph {
+  display: block;
+  margin-top: 20rpx;
+  margin-bottom: 10rpx;
+}
+
+.list-item {
+  padding-left: 40rpx;
+  position: relative;
+  margin-bottom: 15rpx;
+}
+
+.list-item::before {
+  content: '';
+  position: absolute;
+  left: 15rpx;
+  top: 18rpx;
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background-color: #3598DB;
+}
+
+.contact-info {
+  color: #3598DB;
+  font-weight: 500;
+  margin-top: 15rpx;
+  display: block;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 6rpx;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3rpx;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3rpx;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}

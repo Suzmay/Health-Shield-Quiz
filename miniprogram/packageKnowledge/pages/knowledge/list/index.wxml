@@ -1,0 +1,105 @@
+<!-- packageKnowledge/pages/knowledge/list/index.wxml -->
+<view class="knowledge-list-container">
+  <!-- 顶部操作栏 -->
+  <view class="top-bar">
+    <view class="search-bar">
+      <view class="search-input-wrapper">
+        <icon class="search-icon" type="search" size="16"></icon>
+        <input 
+          class="search-input" 
+          placeholder="搜索肿瘤知识..." 
+          value="{{searchQuery}}"
+          bindinput="onSearchInput"
+          bindconfirm="onSearch"
+        />
+        <view wx:if="{{searchQuery}}" class="clear-btn" bindtap="onClearSearch">
+          <icon type="clear" size="16"></icon>
+        </view>
+      </view>
+      <button class="search-btn" bindtap="onSearch">搜索</button>
+    </view>
+    <view class="top-actions">
+      <button class="action-btn" bindtap="onCategoriesTap">分类</button>
+      <button class="action-btn" bindtap="onFavoritesTap">收藏</button>
+    </view>
+  </view>
+
+  <!-- 分类选择栏 -->
+  <scroll-view class="category-scroll" scroll-x enable-flex>
+    <view 
+      wx:for="{{categories}}" 
+      wx:key="id"
+      class="category-item {{selectedCategory === item.id ? 'active' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="onCategoryChange"
+    >
+      {{item.name}}
+    </view>
+  </scroll-view>
+
+  <!-- 知识列表 -->
+  <view class="knowledge-list">
+    <block wx:if="{{!isLoading && knowledgeList.length > 0}}">
+      <view 
+        wx:for="{{knowledgeList}}" 
+        wx:key="id"
+        class="knowledge-item"
+        data-id="{{item.id}}"
+        bindtap="onKnowledgeItemTap"
+      >
+        <view class="knowledge-content">
+          <view class="knowledge-title">{{item.title}}</view>
+          <view class="knowledge-summary">{{item.summary}}</view>
+          <view class="knowledge-meta">
+            <view class="meta-item">
+              <icon type="time" size="12"></icon>
+              <text>{{item.publishDate}}</text>
+            </view>
+            <view class="meta-item">
+              <icon type="eye" size="12"></icon>
+              <text>{{item.viewCount}}</text>
+            </view>
+            <view class="meta-item">
+              <icon type="heart" size="12"></icon>
+              <text>{{item.favoriteCount}}</text>
+            </view>
+          </view>
+        </view>
+        <image wx:if="{{item.coverImage}}" class="knowledge-cover" src="{{item.coverImage}}"></image>
+        <view 
+          class="favorite-btn"
+          data-id="{{item.id}}"
+          bindtap="onFavoriteToggle"
+        >
+          <icon 
+            type="{{favoriteMap[item.id] ? 'success' : 'heart'}}" 
+            size="24" 
+            color="{{favoriteMap[item.id] ? '#ff4757' : '#999'}}"
+          ></icon>
+        </view>
+      </view>
+    </block>
+
+    <!-- 空状态 -->
+    <view wx:elif="{{!isLoading && knowledgeList.length === 0}}" class="empty-state">
+      <image class="empty-icon" src="/image/empty.png"></image>
+      <text class="empty-text">暂无相关知识</text>
+    </view>
+
+    <!-- 加载状态 -->
+    <view wx:if="{{isLoading && knowledgeList.length === 0}}" class="loading-state">
+      <view class="loading-spinner"></view>
+      <text>加载中...</text>
+    </view>
+
+    <!-- 加载更多 -->
+    <view wx:if="{{!isLoading && hasMore}}" class="load-more" bindtap="loadMoreKnowledge">
+      点击加载更多
+    </view>
+
+    <!-- 没有更多数据 -->
+    <view wx:if="{{!isLoading && !hasMore && knowledgeList.length > 0}}" class="no-more">
+      没有更多数据了
+    </view>
+  </view>
+</view>

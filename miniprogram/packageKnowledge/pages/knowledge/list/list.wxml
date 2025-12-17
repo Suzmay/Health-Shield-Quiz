@@ -1,0 +1,29 @@
+<!--packageKnowledge/pages/knowledge/list/list.wxml-->
+<view class="container">
+  <view class="page-header">
+    <text class="page-title">知识文章</text>
+  </view>
+  
+  <!-- 知识文章列表 - 一行3列布局 -->
+  <view class="knowledge-grid">
+    <block wx:if="{{knowledgeList.length > 0}}">
+      <view class="knowledge-item" wx:for="{{knowledgeList}}" wx:key="id" hover-class="knowledge-item-hover" bindtap="goToKnowledgeDetail" data-id="{{item.id}}">
+        <view class="knowledge-card">
+          <image wx:if="{{item.coverImage}}" src="{{item.coverImage}}" mode="aspectFill" class="knowledge-image"></image>
+          <text class="knowledge-title">{{item.title}}</text>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="empty-state">
+      <text>暂无知识文章</text>
+    </view>
+  </view>
+  
+  <!-- 加载提示 -->
+  <view class="loading-mask" wx:if="{{loading}}">
+    <view class="loading-content">
+      <view class="loading-spinner"></view>
+      <text>{{loadingText}}</text>
+    </view>
+  </view>
+</view>

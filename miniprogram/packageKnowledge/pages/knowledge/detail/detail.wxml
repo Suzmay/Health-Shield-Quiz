@@ -1,0 +1,61 @@
+<!--packageKnowledge/pages/knowledge/detail/detail.wxml-->
+
+<!-- 返回按钮 -->
+<view class="header-back-btn" bindtap="goBack">
+  <image src="/assets/icons/icon-back.png" mode="aspectFit"></image>
+</view>
+
+<!-- 内容容器 -->
+<view class="content-container">
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">{{loadingText}}</text>
+  </view>
+
+  <!-- 知识详情内容 -->
+  <view wx:elif="{{!loading && knowledgeDetail}}" class="knowledge-detail">
+    <!-- 文章标题 -->
+    <view class="article-header">
+      <h1 class="article-title">{{knowledgeDetail.title}}</h1>
+      
+      <!-- 文章元信息 -->
+      <view class="article-meta">
+        <text class="meta-item">发布时间: {{knowledgeDetail.publishDate}}</text>
+        <text class="meta-divider">|</text>
+        <text class="meta-item">阅读: {{knowledgeDetail.readCount}}</text>
+        <text class="meta-divider">|</text>
+        <text class="meta-item">点赞: {{knowledgeDetail.likeCount}}</text>
+      </view>
+    </view>
+    
+    <!-- 封面图片 -->
+    <view class="article-cover" wx:if="{{knowledgeDetail.coverImage}}">
+      <image src="{{knowledgeDetail.coverImage}}" mode="aspectFill"></image>
+    </view>
+    
+    <!-- 文章内容 -->
+    <view class="article-content" bindtap="stopPropagation">
+      <rich-text nodes="{{knowledgeDetail.content}}"></rich-text>
+    </view>
+    
+    <!-- 底部操作栏 -->
+    <view class="article-actions">
+      <button class="action-btn favorite-btn" bindtap="toggleFavorite" open-type="none">
+        <image src="{{isFavorite ? '/assets/icons/icon-favorite-active.png' : '/assets/icons/icon-favorite.png'}}" mode="aspectFit"></image>
+        <text>{{isFavorite ? '取消收藏' : '收藏'}}</text>
+      </button>
+      
+      <button class="action-btn share-btn" open-type="share">
+        <image src="/assets/icons/icon-share.png" mode="aspectFit"></image>
+        <text>分享</text>
+      </button>
+    </view>
+  </view>
+  
+  <!-- 错误状态 -->
+  <view wx:else class="error-container">
+    <image src="/assets/icons/icon-error.png" mode="aspectFit"></image>
+    <text class="error-text">文章加载失败，请重试</text>
+  </view>
+</view>

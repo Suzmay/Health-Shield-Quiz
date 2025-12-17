@@ -1,0 +1,4 @@
+<!-- pages/quiz-list/quiz-list.wxml -->
+<view class="redirecting">
+  <text>正在进入答题页面...</text>
+</view>

@@ -1,0 +1,96 @@
+<!-- pages/quiz/play/index.wxml -->
+<view class="container">
+  <!-- 加载状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载题目中...</text>
+  </view>
+
+  <!-- 答题区域 -->
+  <view class="quiz-container" wx:elif="{{!showResult}}">
+    <!-- 计时器 -->
+    <view class="timer-container">
+      <text class="timer-icon">⏱️</text>
+      <text class="timer-text">{{formatTime(timeRemaining)}}</text>
+    </view>
+
+    <!-- 进度条 -->
+    <view class="progress-container">
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{progress}}%"></view>
+      </view>
+      <text class="progress-text">{{currentQuestionIndex + 1}}/{{questions.length}}</text>
+    </view>
+
+    <!-- 题目内容 -->
+    <view class="question-container">
+      <text class="question-type">{{questions[currentQuestionIndex].type === 'single' ? '单选题' : '多选题'}}</text>
+      <text class="question-text">{{questions[currentQuestionIndex].question}}</text>
+    </view>
+
+    <!-- 选项列表 -->
+    <view class="options-container">
+      <view 
+        wx:for="{{questions[currentQuestionIndex].options}}" 
+        wx:key="index"
+        class="option-item {{isOptionSelected(item.charAt(0)) ? 'selected' : ''}} {{questions[currentQuestionIndex].type === 'multiple' ? 'multiple' : 'single'}}"
+        data-option="{{item.charAt(0)}}"
+        bindtap="selectAnswer"
+      >
+        <view class="option-circle">{{item.charAt(0)}}</view>
+        <text class="option-text">{{item.substring(2)}}</text>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="button-container">
+      <button 
+        class="prev-button" 
+        bindtap="prevQuestion"
+        disabled="{{currentQuestionIndex === 0}}"
+      >
+        上一题
+      </button>
+      <button 
+        class="next-button" 
+        type="primary"
+        bindtap="nextQuestion"
+      >
+        {{currentQuestionIndex === questions.length - 1 ? '完成答题' : '下一题'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- 答题结果 -->
+  <view class="result-container" wx:if="{{showResult}}">
+    <view class="result-header">
+      <view class="result-icon {{result.passed ? 'success' : 'fail'}}">
+        {{result.passed ? '🎉' : '😕'}}
+      </view>
+      <text class="result-title">{{result.passed ? '恭喜通过！' : '未通过，继续加油！'}}</text>
+    </view>
+
+    <view class="result-score">
+      <text class="score-number">{{result.score}}</text>
+      <text class="score-unit">分</text>
+    </view>
+
+    <view class="result-stats">
+      <view class="stat-item">
+        <text class="stat-label">正确题数</text>
+        <text class="stat-value">{{result.correctCount}}/{{result.totalQuestions}}</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-label">用时</text>
+        <text class="stat-value">{{formatTime(result.timeUsed)}}</text>
+      </view>
+    </view>
+
+    <view class="result-buttons">
+      <button class="detail-button" bindtap="viewResult">查看详情</button>
+      <button class="retry-button" type="primary" bindtap="retryQuiz">重新答题</button>
+      <button class="back-button" bindtap="backToQuizList">返回列表</button>
+    </view>
+  </view>
+</view>

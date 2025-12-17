@@ -1,0 +1,77 @@
+<!--packageQuiz/pages/quiz/result/result.wxml-->
+<view class="result-container">
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-section">
+    <text class="loading-text">加载结果中...</text>
+  </view>
+  
+  <!-- 结果内容 -->
+  <view wx:else class="result-content">
+    <!-- 标题栏 -->
+    <view class="header">
+      <text class="title">{{quizTitle}}</text>
+    </view>
+    
+    <!-- 分数展示 -->
+    <view class="score-section">
+      <view class="score-circle {{passed ? 'passed' : 'failed'}}">
+        <text class="score-number">{{score}}</text>
+        <text class="score-unit">分</text>
+      </view>
+      <text class="result-text">{{passed ? '恭喜通过！' : '未通过，继续加油！'}}</text>
+    </view>
+    
+    <!-- 统计信息 -->
+    <view class="stats-section">
+      <view class="stat-item">
+        <text class="stat-label">正确题数</text>
+        <text class="stat-value">{{correctCount}} / {{totalQuestions}}</text>
+      </view>
+    </view>
+    
+    <!-- 答题详情 -->
+    <view class="details-section">
+      <text class="section-title">答题详情</text>
+      
+      <!-- 题目列表 -->
+      <view class="questions-list">
+        <view wx:for="{{quizDetails}}" wx:key="index" class="question-item">
+          <view class="question-header">
+            <view class="question-number">第{{index + 1}}题</view>
+            <view class="question-type">{{item.type === 'single' ? '单选题' : '多选题'}}</view>
+            <view class="question-result {{item.isCorrect ? 'correct' : 'incorrect'}}">
+              {{item.isCorrect ? '✓ 正确' : '✗ 错误'}}
+            </view>
+          </view>
+          
+          <view class="question-text">{{item.question}}</view>
+          
+          <view class="answers-section">
+            <view class="answer-item">
+              <text class="answer-label">你的答案：</text>
+              <text class="answer-content user-answer">{{item.userAnswer || '未作答'}}</text>
+            </view>
+            
+            <view class="answer-item">
+              <text class="answer-label">正确答案：</text>
+              <text class="answer-content correct-answer">{{item.correctAnswer}}</text>
+            </view>
+            
+            <view wx:if="{{item.explanation}}" class="explanation-section">
+              <text class="explanation-label">解析：</text>
+              <text class="explanation-content">{{item.explanation}}</text>
+            </view>
+          </view>
+          
+          <view class="question-divider"></view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button class="btn retry-btn" bindtap="retryQuiz">重新答题</button>
+      <button class="btn primary-btn" bindtap="backToQuizList">返回列表</button>
+    </view>
+  </view>
+</view>

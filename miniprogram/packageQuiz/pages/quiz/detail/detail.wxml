@@ -1,0 +1,45 @@
+<view class="page">
+  <view class="loading" wx:if="{{loading}}">
+    <view class="spinner"></view>
+    <text class="loading-text">{{loadingText}}</text>
+  </view>
+
+  <view class="content" wx:elif="{{quizInfo}}">
+    <image class="cover" src="{{quizInfo.coverImage}}" mode="aspectFill"></image>
+
+    <view class="card">
+      <view class="title">{{quizInfo.title}}</view>
+      <view class="meta">
+        <text class="tag">难度：{{quizInfo.difficulty}}</text>
+        <text class="divider">|</text>
+        <text class="tag">{{quizInfo.questionCount}}题</text>
+        <text class="divider">|</text>
+        <text class="tag">预计{{quizInfo.estimatedTime}}</text>
+      </view>
+      <view class="desc">{{quizInfo.description}}</view>
+
+      <view class="stats">
+        <view class="stat-item">
+          <text class="stat-label">通过率</text>
+          <text class="stat-value">{{quizInfo.passRate || '--'}}%</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-label">已作答</text>
+          <text class="stat-value">{{quizInfo.playedCount}}人</text>
+        </view>
+        <view class="stat-item" wx:if="{{lastScore !== null}}">
+          <text class="stat-label">上次得分</text>
+          <text class="stat-value score">{{lastScore}}分</text>
+        </view>
+      </view>
+
+      <button class="start-btn" type="primary" bindtap="startQuiz">
+        {{lastScore !== null ? '重新答题' : '开始答题'}}
+      </button>
+    </view>
+  </view>
+
+  <view wx:else class="error">
+    <text>题目加载失败，请返回重试</text>
+  </view>
+</view>

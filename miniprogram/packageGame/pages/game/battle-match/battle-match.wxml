@@ -1,0 +1,112 @@
+<!-- 实时对战匹配页面 -->
+<view class="battle-match-container">
+  <!-- 顶部标题栏 -->
+  <view class="header">
+    <text class="title">实时对战</text>
+    <view class="timer-container" wx:if="{{isMatching}}">
+      <text class="timer-label">匹配时间：</text>
+      <text class="timer-value">{{matchTime}}秒</text>
+    </view>
+  </view>
+
+  <!-- 匹配状态区域 -->
+  <view class="match-status">
+    <view class="status-content {{isMatching ? 'matching' : 'idle'}}">
+      <!-- 等待匹配状态 -->
+      <view wx:if="{{!isMatching && !isMatched}}" class="idle-state">
+        <view class="match-icon-container">
+          <view class="match-icon">⚔️</view>
+        </view>
+        <text class="status-text">准备开始对战</text>
+        <text class="desc-text">点击开始匹配，系统将为您寻找合适的对手</text>
+      </view>
+
+      <!-- 匹配中状态 -->
+      <view wx:if="{{isMatching && !isMatched}}" class="matching-state">
+        <view class="loading-container">
+          <view class="loading-spinner"></view>
+          <text class="loading-text">正在寻找对手...</text>
+        </view>
+        <text class="matching-tips">
+          {{matchTips}}
+        </text>
+      </view>
+
+      <!-- 匹配成功状态 -->
+      <view wx:if="{{isMatched}}" class="matched-state">
+        <view class="success-icon">✅</view>
+        <text class="success-text">匹配成功！</text>
+        <text class="opponent-info">即将与 {{opponentInfo.nickname || '对手'}} 进入战场</text>
+        <view class="countdown-container">
+          <text class="countdown-text">准备时间：</text>
+          <text class="countdown-number">{{countdownTime}}秒</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 对手信息预览（匹配成功后显示） -->
+  <view class="opponent-preview" wx:if="{{isMatched}}">
+    <view class="opponent-card">
+      <image class="opponent-avatar" src="{{opponentInfo.avatar || '/image/default-avatar.png'}}" mode="aspectFill"></image>
+      <view class="opponent-details">
+        <text class="opponent-name">{{opponentInfo.nickname || '对手'}}</text>
+        <text class="opponent-level">等级：{{opponentInfo.level || 'Lv.1'}}</text>
+        <text class="opponent-win-rate">胜率：{{opponentInfo.winRate || '50'}}%</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 对战模式选择 -->
+  <view class="mode-selector" wx:if="{{!isMatching && !isMatched}}">
+    <text class="section-title">选择对战模式</text>
+    <view class="mode-options">
+      <view class="mode-option {{selectedMode === 'normal' ? 'selected' : ''}}" bindtap="selectMode" data-mode="normal">
+        <view class="mode-icon normal-icon">📚</view>
+        <text class="mode-name">普通对战</text>
+        <text class="mode-desc">基础题库</text>
+      </view>
+      <view class="mode-option {{selectedMode === 'expert' ? 'selected' : ''}}" bindtap="selectMode" data-mode="expert">
+        <view class="mode-icon expert-icon">💎</view>
+        <text class="mode-name">专家模式</text>
+        <text class="mode-desc">高难度题目</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮区域 -->
+  <view class="action-buttons">
+    <!-- 开始匹配按钮 -->
+    <button wx:if="{{!isMatching && !isMatched}}" class="start-match-btn" type="primary" bindtap="startMatching">
+      开始匹配
+    </button>
+    <!-- 取消匹配按钮 -->
+    <button wx:if="{{isMatching && !isMatched}}" class="cancel-match-btn" type="warn" bindtap="cancelMatching">
+      取消匹配
+    </button>
+    <!-- 返回按钮（匹配成功后显示） -->
+    <button wx:if="{{isMatched}}" class="back-btn" type="default" bindtap="cancelMatching">
+      返回
+    </button>
+  </view>
+
+  <!-- 最近战绩 -->
+  <view class="recent-records" wx:if="{{!isMatching && !isMatched}}">
+    <text class="section-title">最近战绩</text>
+    <view class="records-list">
+      <view wx:if="{{recentRecords.length > 0}}" class="record-item" wx:for="{{recentRecords}}" wx:key="index">
+        <view class="record-result {{item.result === 'win' ? 'win' : 'lose'}}">
+          {{item.result === 'win' ? '胜利' : '失败'}}
+        </view>
+        <view class="record-details">
+          <text class="record-opponent">{{item.opponentName || '对手'}}</text>
+          <text class="record-score">{{item.userScore}}:{{item.opponentScore}}</text>
+          <text class="record-time">{{item.matchTime}}</text>
+        </view>
+      </view>
+      <view wx:else class="no-records">
+        <text>暂无对战记录</text>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,48 @@
+<!--packageQuiz/pages/quiz/list/list.wxml-->
+<view class="container">
+  <view class="page-header">
+    <text class="page-title">所有题目</text>
+  </view>
+  
+  <!-- 分类筛选 -->
+  <view class="category-filter">
+    <scroll-view scroll-x="true" enable-flex="true" class="category-scroll">
+      <view class="category-item {{selectedCategory === 'all' ? 'active' : ''}}" 
+            wx:for="{{quizCategories}}" wx:key="id" 
+            data-id="{{item.id}}" 
+            bindtap="selectCategory">
+        {{item.name}}
+      </view>
+    </scroll-view>
+  </view>
+  
+  <!-- 题目列表 -->
+  <scroll-view class="quiz-list" scroll-y="true">
+    <block wx:if="{{filteredQuizList.length > 0}}">
+      <view class="quiz-item" wx:for="{{filteredQuizList}}" wx:key="_id" hover-class="quiz-item-hover" bindtap="startQuiz" data-id="{{item._id}}">
+        <view class="quiz-info">
+          <text class="quiz-title">{{item.title}}</text>
+          <text class="quiz-description">{{item.description}}</text>
+          <view class="quiz-meta">
+            <text class="quiz-question-count">{{item.questionCount || 10}}题</text>
+            <text class="quiz-time-limit">{{item.estimatedTime || '30分钟'}}</text>
+          </view>
+        </view>
+        <view class="{{item.isAnswered ? 'restart-btn' : 'start-btn'}}" bindtap="startQuiz" data-id="{{item._id}}">
+          {{item.isAnswered ? '重新答题' : '开始'}}
+        </view>
+      </view>
+    </block>
+    <view wx:else class="empty-state">
+      <text>暂无题目</text>
+    </view>
+  </scroll-view>
+  
+  <!-- 加载提示 -->
+  <view class="loading-mask" wx:if="{{loading}}" bindtap="stopPropagation">
+    <view class="loading-content">
+      <view class="loading-spinner"></view>
+      <text>{{loadingText}}</text>
+    </view>
+  </view>
+</view>

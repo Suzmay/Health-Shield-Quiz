@@ -1,0 +1,13 @@
+/* pages/knowledge-list/knowledge-list.wxss */
+.redirecting {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f8f8f8;
+}
+
+.redirecting text {
+  font-size: 16px;
+  color: #666;
+}

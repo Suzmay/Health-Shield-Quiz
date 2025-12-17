@@ -1,0 +1,105 @@
+<view class="container">
+  <!-- 顶部banner -->
+  <view class="banner">
+    <image src="../../image/home.png" mode="aspectFill" class="banner-image"></image>
+    <view class="banner-text">
+      <text class="banner-title">肿瘤防治知识答题</text>
+      <text class="banner-subtitle">学习知识，守护健康</text>
+    </view>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="function-area">
+    <view class="function-grid">
+      <!-- 快速答题 -->
+      <view class="function-item" bindtap="goToQuizList" hover-class="function-item-hover">
+        <view class="function-icon quiz-icon">
+          <view class="function-circle"></view>
+        </view>
+        <text class="function-name">快速答题</text>
+      </view>
+
+      <!-- 知识学习 -->
+      <view class="function-item" bindtap="goToKnowledgeList" hover-class="function-item-hover">
+        <view class="function-icon knowledge-icon">
+          <view class="function-circle"></view>
+        </view>
+        <text class="function-name">知识学习</text>
+      </view>
+
+      <!-- 实时对战 -->
+      <view class="function-item" bindtap="goToBattleMatch" hover-class="function-item-hover">
+        <view class="function-icon battle-icon">
+          <view class="function-circle"></view>
+        </view>
+        <text class="function-name">实时对战</text>
+      </view>
+
+      <!-- 排行榜 -->
+      <view class="function-item" bindtap="goToRanking" hover-class="function-item-hover">
+        <view class="function-icon ranking-icon">
+          <view class="function-circle"></view>
+        </view>
+        <text class="function-name">排行榜</text>
+      </view>
+    </view>
+  </view>
+
+
+
+  <!-- 推荐题目 -->
+  <view class="recommend-area">
+    <view class="section-title">
+      <text>推荐题目</text>
+      <view class="more-btn" bindtap="goToQuizList">更多</view>
+    </view>
+    <view class="quiz-list">
+      <block wx:if="{{recommendQuizzes.length > 0}}">
+        <view class="quiz-item" wx:for="{{recommendQuizzes}}" wx:key="id" hover-class="quiz-item-hover" bindtap="goToQuizDetail" data-id="{{item.id}}">
+          <view class="quiz-info">
+            <text class="quiz-title">{{item.title}}</text>
+            <text class="quiz-meta">{{item.questionCount}}题 · {{item.difficulty}}</text>
+            <!-- 显示已作答标记和成绩 -->
+            <text wx:if="{{item.isAnswered}}" class="answered-badge">已完成</text>
+            <text wx:if="{{item.isAnswered}}" class="score-text">得分：{{item.score}}分</text>
+          </view>
+          <!-- 根据是否已作答显示不同按钮 -->
+          <view wx:if="{{!item.isAnswered}}" class="start-btn" bindtap="goToQuizDetail" data-id="{{item.id}}">开始</view>
+          <view wx:else class="restart-btn" bindtap="goToQuizDetail" data-id="{{item.id}}">重新答题</view>
+        </view>
+      </block>
+      <view wx:else class="empty-state">
+        <text>暂无推荐题目</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 知识精选 -->
+  <view class="knowledge-area">
+    <view class="section-title">
+      <text>知识精选</text>
+      <view class="more-btn" bindtap="goToKnowledgeList">更多</view>
+    </view>
+    <view class="knowledge-list">
+      <block wx:if="{{knowledgeList.length > 0}}">
+        <view class="knowledge-item" wx:for="{{knowledgeList}}" wx:key="id" hover-class="knowledge-item-hover" bindtap="goToKnowledgeDetail" data-id="{{item.id}}">
+          <view class="knowledge-card">
+            <image src="{{item.coverImage}}" mode="aspectFill" class="knowledge-image"></image>
+            <text class="knowledge-title">{{item.title}}</text>
+          </view>
+        </view>
+      </block>
+      <view wx:else class="empty-state">
+        <text>暂无精选知识</text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 加载提示 -->
+  <view class="loading-mask" wx:if="{{isLoading}}" bindtap="stopPropagation">
+    <view class="loading-content">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">{{loadingText}}</text>
+    </view>
+  </view>
+</view>

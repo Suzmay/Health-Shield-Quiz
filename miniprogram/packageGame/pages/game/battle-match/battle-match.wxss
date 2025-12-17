@@ -1,0 +1,406 @@
+/* 实时对战匹配页面样式 */
+.battle-match-container {
+  padding: 20rpx;
+  box-sizing: border-box;
+  background-color: #f8f8f8;
+  min-height: 100vh;
+}
+
+/* 顶部标题栏 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  margin-bottom: 30rpx;
+}
+
+.title {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.timer-container {
+  display: flex;
+  align-items: center;
+  background-color: #fff;
+  padding: 10rpx 20rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.timer-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.timer-value {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #ff6b6b;
+  margin-left: 10rpx;
+}
+
+/* 匹配状态区域 */
+.match-status {
+  margin-bottom: 40rpx;
+}
+
+.status-content {
+  background: linear-gradient(135deg, #fff, #f0f0f0);
+  border-radius: 30rpx;
+  padding: 60rpx 40rpx;
+  text-align: center;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.status-content.matching {
+  background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+}
+
+/* 等待匹配状态 */
+.idle-state .match-icon-container {
+  margin-bottom: 30rpx;
+}
+
+.match-icon {
+  font-size: 120rpx;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.status-text {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.desc-text {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* 匹配中状态 */
+.matching-state .loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.loading-spinner {
+  width: 100rpx;
+  height: 100rpx;
+  border: 8rpx solid #f3f3f3;
+  border-top: 8rpx solid #ff6b6b;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20rpx;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.matching-tips {
+  font-size: 28rpx;
+  color: #4299e1;
+  line-height: 1.6;
+}
+
+/* 匹配成功状态 */
+.matched-state .success-icon {
+  font-size: 120rpx;
+  animation: bounce 0.6s ease;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-30rpx); }
+  60% { transform: translateY(-15rpx); }
+}
+
+.success-text {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #48bb78;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.opponent-info {
+  font-size: 32rpx;
+  color: #333;
+  margin-bottom: 30rpx;
+  display: block;
+}
+
+.countdown-container {
+  background-color: rgba(72, 187, 120, 0.1);
+  padding: 20rpx;
+  border-radius: 20rpx;
+  display: inline-flex;
+  align-items: center;
+}
+
+.countdown-text {
+  font-size: 32rpx;
+  color: #48bb78;
+}
+
+.countdown-number {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #48bb78;
+  margin-left: 10rpx;
+}
+
+/* 对手信息预览 */
+.opponent-preview {
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 40rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+}
+
+.opponent-card {
+  display: flex;
+  align-items: center;
+}
+
+.opponent-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  margin-right: 30rpx;
+  border: 4rpx solid #e2e8f0;
+}
+
+.opponent-details {
+  flex: 1;
+}
+
+.opponent-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+  display: block;
+}
+
+.opponent-level {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.opponent-win-rate {
+  font-size: 28rpx;
+  color: #666;
+  display: block;
+}
+
+/* 对战模式选择 */
+.mode-selector {
+  margin-bottom: 40rpx;
+}
+
+.section-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+  display: block;
+  padding-left: 20rpx;
+  border-left: 8rpx solid #ff6b6b;
+}
+
+.mode-options {
+  display: flex;
+  gap: 30rpx;
+}
+
+.mode-option {
+  flex: 1;
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx 20rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  border: 4rpx solid transparent;
+}
+
+.mode-option:active {
+  transform: scale(0.98);
+}
+
+.mode-option.selected {
+  border-color: #ff6b6b;
+  background-color: #fff5f5;
+}
+
+.mode-icon {
+  font-size: 60rpx;
+  margin-bottom: 20rpx;
+}
+
+.mode-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+  display: block;
+}
+
+.mode-desc {
+  font-size: 26rpx;
+  color: #666;
+  display: block;
+}
+
+/* 操作按钮 */
+.action-buttons {
+  margin-bottom: 40rpx;
+}
+
+.start-match-btn, .cancel-match-btn, .back-btn {
+  font-size: 36rpx;
+  font-weight: bold;
+  padding: 30rpx 0;
+  border-radius: 30rpx;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.start-match-btn {
+  background-color: #ff6b6b;
+  border: none;
+}
+
+.start-match-btn:active {
+  background-color: #ff5252;
+}
+
+.cancel-match-btn {
+  background-color: #fff;
+  color: #ff6b6b;
+  border: 4rpx solid #ff6b6b;
+}
+
+.cancel-match-btn:active {
+  background-color: #fff5f5;
+}
+
+.back-btn {
+  background-color: #f0f0f0;
+  border: none;
+}
+
+.back-btn:active {
+  background-color: #e0e0e0;
+}
+
+/* 最近战绩 */
+.recent-records {
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+}
+
+.recent-records .section-title {
+  margin-bottom: 20rpx;
+}
+
+.record-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+
+.record-item:last-child {
+  border-bottom: none;
+}
+
+.record-result {
+  font-size: 28rpx;
+  font-weight: bold;
+  padding: 8rpx 20rpx;
+  border-radius: 16rpx;
+  margin-right: 30rpx;
+  min-width: 100rpx;
+  text-align: center;
+}
+
+.record-result.win {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.record-result.lose {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.record-details {
+  flex: 1;
+}
+
+.record-opponent {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.record-score {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 4rpx;
+  display: block;
+}
+
+.record-time {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+}
+
+.no-records {
+  padding: 40rpx 0;
+  text-align: center;
+  color: #999;
+  font-size: 28rpx;
+}
+
+/* 响应式调整 */
+@media screen and (min-width: 768px) {
+  .battle-match-container {
+    max-width: 600rpx;
+    margin: 0 auto;
+    padding-top: 40rpx;
+  }
+}

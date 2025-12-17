@@ -1,0 +1,149 @@
+<!-- packageKnowledge/pages/knowledge/detail/index.wxml -->
+<view class="knowledge-detail-container">
+  <!-- 加载状态 -->
+  <view wx:if="{{isLoading}}" class="loading-state">
+    <view class="loading-spinner"></view>
+    <text>加载中...</text>
+  </view>
+
+  <!-- 知识详情内容 -->
+  <view wx:elif="{{knowledgeDetail}}" class="detail-content">
+    <!-- 顶部操作栏 -->
+    <view class="top-actions">
+      <view class="meta-info">
+        <text class="category">{{knowledgeDetail.categoryName}}</text>
+        <text class="dot">·</text>
+        <text class="date">{{knowledgeDetail.publishDate}}</text>
+      </view>
+      <view class="action-buttons">
+        <button open-type="share" class="action-btn share-btn" size="mini">
+          <icon type="share" size="20"></icon>
+          <text>分享</text>
+        </button>
+        <button class="action-btn favorite-btn" size="mini" bindtap="onFavoriteToggle">
+          <icon 
+            type="{{isFavorite ? 'success' : 'heart'}}" 
+            size="20" 
+            color="{{isFavorite ? '#ff4757' : '#333'}}"
+          ></icon>
+          <text>{{isFavorite ? '已收藏' : '收藏'}}</text>
+        </button>
+      </view>
+    </view>
+
+    <!-- 标题区域 -->
+    <view class="title-section">
+      <h1 class="title">{{knowledgeDetail.title}}</h1>
+      <image wx:if="{{knowledgeDetail.coverImage}}" class="cover-image" src="{{knowledgeDetail.coverImage}}"></image>
+    </view>
+
+    <!-- 标签区域 -->
+    <view class="tags-section">
+      <view wx:for="{{knowledgeDetail.tags}}" wx:key="*this" class="tag">{{item}}</view>
+    </view>
+
+    <!-- 统计信息 -->
+    <view class="stats-section">
+      <view class="stat-item">
+        <icon type="eye" size="16"></icon>
+        <text>{{viewCount}} 阅读</text>
+      </view>
+      <view class="stat-item">
+        <icon type="heart" size="16"></icon>
+        <text>{{favoriteCount}} 收藏</text>
+      </view>
+    </view>
+
+    <!-- 标签切换栏 -->
+    <view class="tab-bar">
+      <view 
+        class="tab-item {{currentTab === 'content' ? 'active' : ''}}" 
+        data-tab="content"
+        bindtap="onTabChange"
+      >
+        内容
+      </view>
+      <view 
+        class="tab-item {{currentTab === 'outline' ? 'active' : ''}}" 
+        data-tab="outline"
+        bindtap="onTabChange"
+      >
+        大纲
+      </view>
+    </view>
+
+    <!-- 内容区域 -->
+    <view wx:if="{{currentTab === 'content'}}" class="content-section">
+      <rich-text nodes="{{knowledgeDetail.content}}"></rich-text>
+    </view>
+
+    <!-- 大纲区域 -->
+    <view wx:if="{{currentTab === 'outline'}}" class="outline-section">
+      <view wx:if="{{contentOutline.length > 0}}">
+        <view wx:for="{{contentOutline}}" wx:key="index" class="outline-item">
+          <view class="outline-h2" data-index="{{index}}" bindtap="scrollToSection">
+            {{item.title}}
+          </view>
+          <view wx:if="{{item.subheadings.length > 0}}" class="subheadings">
+            <view wx:for="{{item.subheadings}}" wx:for-item="subheading" wx:key="index" class="outline-h3">
+              - {{subheading}}
+            </view>
+          </view>
+        </view>
+      </view>
+      <view wx:else class="no-outline">暂无内容大纲</view>
+    </view>
+
+    <!-- 相关知识推荐 -->
+    <view class="related-section">
+      <view class="section-title">相关知识推荐</view>
+      <view class="related-list">
+        <view 
+          wx:for="{{relatedKnowledge}}" 
+          wx:key="id"
+          class="related-item"
+          data-id="{{item.id}}"
+          bindtap="onRelatedKnowledgeTap"
+        >
+          <image wx:if="{{item.coverImage}}" class="related-cover" src="{{item.coverImage}}"></image>
+          <view class="related-content">
+            <view class="related-title">{{item.title}}</view>
+            <view class="related-summary">{{item.summary}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 作者信息 -->
+    <view class="author-section">
+      <text class="author-label">作者：</text>
+      <text class="author-name">{{knowledgeDetail.author}}</text>
+      <text wx:if="{{knowledgeDetail.updateDate}}" class="update-info">
+        更新时间：{{knowledgeDetail.updateDate}}
+      </text>
+    </view>
+  </view>
+
+  <!-- 错误状态 -->
+  <view wx:else class="error-state">
+    <image class="error-icon" src="/image/error.png"></image>
+    <text class="error-text">获取知识详情失败</text>
+    <button class="retry-btn" bindtap="loadKnowledgeDetail">重试</button>
+  </view>
+
+  <!-- 底部固定操作栏 -->
+  <view wx:if="{{scrollTop > 300 && knowledgeDetail}}" class="bottom-actions">
+    <button open-type="share" class="action-btn share-btn">
+      <icon type="share" size="20"></icon>
+      <text>分享</text>
+    </button>
+    <button class="action-btn favorite-btn" bindtap="onFavoriteToggle">
+      <icon 
+        type="{{isFavorite ? 'success' : 'heart'}}" 
+        size="20" 
+        color="{{isFavorite ? '#ff4757' : '#333'}}"
+      ></icon>
+      <text>{{isFavorite ? '已收藏' : '收藏'}}</text>
+    </button>
+  </view>
+</view>

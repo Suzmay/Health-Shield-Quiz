@@ -1,0 +1,336 @@
+.container {
+  background-color: #f8f8f8;
+  min-height: 100vh;
+}
+
+/* 用户信息区域 */
+.user-info-section {
+  display: flex;
+  align-items: center;
+  padding: 40rpx;
+  background-color: #ffffff;
+  margin-bottom: 20rpx;
+}
+
+.avatar {
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 50%;
+  margin-right: 30rpx;
+}
+
+.user-info {
+  flex: 1;
+}
+
+.user-name-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.user-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-right: 10rpx;
+}
+
+.level-badge {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 5rpx;
+}
+
+.level-text {
+  font-size: 24rpx;
+  color: #3598DB;
+}
+
+.user-desc {
+  font-size: 28rpx;
+  color: #4CAF50;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+
+.user-signature {
+  font-size: 26rpx;
+  color: #999999;
+  margin-top: 5rpx;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 等级进度条样式 */
+.level-progress-section {
+  background-color: #ffffff;
+  padding: 30rpx 40rpx;
+  margin-bottom: 20rpx;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.progress-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.progress-info {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.progress-bar {
+  height: 16rpx;
+  background-color: #f0f0f0;
+  border-radius: 8rpx;
+  overflow: hidden;
+  margin-bottom: 15rpx;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4CAF50, #8BC34A);
+  transition: width 0.3s ease;
+}
+
+.progress-percentage {
+  font-size: 24rpx;
+  color: #4CAF50;
+  text-align: right;
+  font-weight: 500;
+}
+
+.arrow {
+  width: 24rpx;
+  height: 40rpx;
+}
+
+/* 积分和等级信息 */
+.score-section {
+  display: flex;
+  background-color: #ffffff;
+  padding: 30rpx 0;
+  margin-bottom: 20rpx;
+}
+
+.score-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.score-value {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #3598DB;
+  margin-bottom: 10rpx;
+}
+
+.score-label {
+  font-size: 28rpx;
+  color: #666666;
+}
+
+.divider {
+  width: 1rpx;
+  background-color: #e0e0e0;
+  height: 60rpx;
+}
+
+/* 签到区域样式 */
+.checkin-section {
+  padding: 0 40rpx;
+  margin-bottom: 20rpx;
+}
+
+.checkin-btn {
+  background: linear-gradient(135deg, #4CAF50, #8BC34A);
+  color: white;
+  border: none;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  font-size: 32rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6rpx 20rpx rgba(76, 175, 80, 0.3);
+}
+
+.checkin-btn.checked {
+  background: #f0f0f0;
+  color: #999999;
+  box-shadow: none;
+}
+
+.checkin-icon {
+  font-size: 64rpx;
+  margin-bottom: 15rpx;
+}
+
+.checkin-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.checkin-streak {
+  font-size: 26rpx;
+  opacity: 0.8;
+}
+
+/* 功能菜单区域 */
+.menu-section {
+  background-color: #ffffff;
+  margin-bottom: 20rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx 40rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.menu-left {
+  display: flex;
+  align-items: center;
+}
+
+.menu-icon {
+  width: 48rpx;
+  height: 48rpx;
+  margin-right: 20rpx;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+}
+
+.history-icon {
+  background-color: #E3F2FD;
+  color: #2196F3;
+}
+
+.history-icon::before {
+  content: "📋";
+}
+
+.favorite-icon {
+  background-color: #FFEBEE;
+  color: #F44336;
+}
+
+.favorite-icon::before {
+  content: "⭐";
+}
+
+.achievement-icon {
+  background-color: #FFF3E0;
+  color: #FF9800;
+}
+
+.achievement-icon::before {
+  content: "🏆";
+}
+
+.ranking-icon {
+  background-color: #E8F5E9;
+  color: #4CAF50;
+}
+
+.ranking-icon::before {
+  content: "🏅";
+}
+
+.stats-icon {
+  background-color: #F3E5F5;
+  color: #9C27B0;
+}
+
+.stats-icon::before {
+  content: "📊";
+}
+
+.setting-icon {
+  background-color: #F5F5F5;
+  color: #616161;
+}
+
+.setting-icon::before {
+  content: "⚙️";
+}
+
+.help-icon {
+  background-color: #FAFAFA;
+  color: #757575;
+}
+
+.help-icon::before {
+  content: "❓";
+}
+
+.about-icon {
+  background-color: #EEEEEE;
+  color: #9E9E9E;
+}
+
+.about-icon::before {
+  content: "ℹ️";
+}
+
+.menu-text {
+  font-size: 32rpx;
+  color: #333333;
+}
+
+.menu-arrow {
+  width: 24rpx;
+  height: 40rpx;
+}
+
+/* 退出登录按钮 */
+.logout-btn {
+  margin: 40rpx;
+  background-color: #ffffff;
+  color: #e74c3c;
+  font-size: 32rpx;
+  border-radius: 10rpx;
+}
+
+.logout-btn:active {
+  background-color: #f8f8f8;
+}
+
+/* 登录提示 */
+.login-tip {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40rpx;
+  font-size: 28rpx;
+  color: #999999;
+}
+
+.login-link {
+  color: #3598DB;
+  margin: 0 10rpx;
+}

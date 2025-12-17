@@ -1,0 +1,94 @@
+<!-- pages/quiz/detail/index.wxml -->
+<view class="container">
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <text class="iconfont icon-loading"></text>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 题库详情 -->
+  <view wx:elif="{{quizDetail}}" class="quiz-detail">
+    <!-- 封面图 -->
+    <view class="cover-section">
+      <image src="{{quizDetail.coverImage}}" mode="aspectFill" class="cover-image" />
+      <view class="cover-overlay">
+        <view class="quiz-title">{{quizDetail.title}}</view>
+        <view class="difficulty-badge {{quizDetail.difficulty}}">
+          {{quizDetail.difficulty === 'easy' ? '简单' : quizDetail.difficulty === 'medium' ? '中等' : '困难'}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 基本信息 -->
+    <view class="info-section">
+      <view class="info-item">
+        <text class="iconfont icon-question-circle"></text>
+        <text>{{quizDetail.questionCount}} 题</text>
+      </view>
+      <view class="info-item">
+        <text class="iconfont icon-time"></text>
+        <text>{{quizDetail.estimatedTime}}</text>
+      </view>
+      <view class="info-item">
+        <text class="iconfont icon-success-rate"></text>
+        <text>通过率 {{quizDetail.passRate}}%</text>
+      </view>
+      <view class="info-item">
+        <text class="iconfont icon-play-count"></text>
+        <text>{{quizDetail.playedCount}} 人已答</text>
+      </view>
+    </view>
+
+    <!-- 详细描述 -->
+    <view class="description-section">
+      <view class="section-title">题库介绍</view>
+      <view class="description-text">{{quizDetail.description}}</view>
+    </view>
+
+    <!-- 学习主题 -->
+    <view class="topics-section">
+      <view class="section-title">学习主题</view>
+      <view class="topics-list">
+        <view wx:for="{{quizDetail.topics}}" wx:key="index" class="topic-tag">
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 用户进度 -->
+    <view wx:if="{{userProgress && userProgress.canContinue}}" class="progress-section">
+      <view class="section-title">未完成进度</view>
+      <view class="progress-info">
+        <text>已完成 {{userProgress.lastQuestionIndex + 1}} / {{userProgress.totalQuestions}} 题</text>
+        <text class="continue-text" bindtap="continueQuiz">继续答题 ></text>
+      </view>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{(userProgress.lastQuestionIndex + 1) / userProgress.totalQuestions * 100}}%">
+        </view>
+      </view>
+    </view>
+
+    <!-- 推荐知识 -->
+    <view class="recommend-section" bindtap="viewRelatedKnowledge">
+      <view class="recommend-title">
+        <text class="iconfont icon-book"></text>
+        <text>查看相关知识</text>
+      </view>
+      <text class="iconfont icon-arrow-right"></text>
+    </view>
+  </view>
+
+  <!-- 错误状态 -->
+  <view wx:else class="error-state">
+    <text class="iconfont icon-error"></text>
+    <text class="error-text">题库信息加载失败</text>
+    <button class="retry-btn" bindtap="loadQuizDetail">重试</button>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view wx:if="{{quizDetail}}" class="bottom-bar">
+    <button class="start-btn" type="primary" bindtap="startQuiz">
+      {{userProgress && userProgress.canContinue ? '重新开始' : '开始答题'}}
+    </button>
+  </view>
+</view>

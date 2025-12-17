@@ -1,0 +1,104 @@
+<!-- packageQuiz/pages/quiz/play/play.wxml -->
+<view class="quiz-container">
+  <!-- 顶部信息栏 -->
+  <view class="quiz-header">
+    <view class="quiz-title">{{quizInfo && quizInfo.title ? quizInfo.title : '答题'}}</view>
+    <view class="timer">
+      <text class="timer-icon">⏰</text>
+      <text class="timer-text">{{formatTime(timeUsed)}}</text>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <text class="loading-text">题目加载中...</text>
+  </view>
+
+  <!-- 答题内容 -->
+  <view wx:elif="{{questions.length > 0}}" class="quiz-content">
+    <!-- 进度指示器 -->
+    <view class="progress-container">
+      <view class="progress-text">
+        {{currentQuestionIndex + 1}}/{{questions.length}}
+      </view>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{(currentQuestionIndex + 1) / questions.length * 100}}%">
+        </view>
+      </view>
+    </view>
+
+    <!-- 题目导航 -->
+    <view class="question-nav">
+      <view wx:for="{{questions}}" wx:key="index"
+        class="nav-item {{currentQuestionIndex === index ? 'nav-item-active' : ''}} {{userAnswers[index].selectedOptions.length > 0 ? 'nav-item-answered' : ''}}"
+        bindtap="jumpToQuestion" data-index="{{index}}">
+        {{index + 1}}
+      </view>
+    </view>
+
+    <!-- 当前题目 -->
+    <view class="question-section">
+      <view class="question-type-tag">{{questions[currentQuestionIndex].type === 'single' ? '单选题' : '多选题'}}</view>
+      <view class="question-text">{{questions[currentQuestionIndex].question}}</view>
+        
+        <!-- 选项列表 -->
+        <view class="options-container">
+          <!-- 调试信息显示 -->
+          <view class="debug-info" wx:if="{{true}}"> <!-- 设置为true显示调试信息 -->
+            <view>调试: 当前问题索引={{currentQuestionIndex}}</view>
+            <view>调试: 时间戳={{_timestamp || '未设置'}}</view>
+          </view>
+          
+          <!-- 分步检查条件，增加容错性 -->
+          <block wx:if="{{!questions[currentQuestionIndex]}}">
+            <view class="options-tip">题目加载中...</view>
+          </block>
+          <block wx:elif="{{!questions[currentQuestionIndex].options || questions[currentQuestionIndex].options.length <= 0}}">
+            <view class="options-tip">该题目暂无选项数据</view>
+          </block>
+          <block wx:else>
+            <!-- 再次添加调试信息 -->
+            <view class="debug-info">
+              <view>调试: 当前题目类型={{questions[currentQuestionIndex].type}}</view>
+              <view>调试: 用户答案={{userAnswers[currentQuestionIndex] && userAnswers[currentQuestionIndex].selectedOptions ? userAnswers[currentQuestionIndex].selectedOptions : '无'}}</view>
+            </view>
+            
+            <view wx:for="{{questions[currentQuestionIndex].options}}" wx:key="index" wx:for-item="optionText"
+              class="option-item {{isOptionSelected(optionText, currentQuestionIndex) ? 'option-selected' : ''}} {{_timestamp}}"
+              bindtap="handleOptionTap"
+              data-option-text="{{optionText}}"
+              data-question-index="{{currentQuestionIndex}}"
+              data-option-index="{{index}}">
+              <!-- 固定ABCD选项前缀在圆形中 -->
+              <view class="option-marker">{{['A', 'B', 'C', 'D'][index] || ''}}</view>
+              <view class="option-text">{{optionText || ''}}</view>
+              
+              <!-- 添加调试指示器，直观显示选中状态 -->
+              <view class="debug-indicator" wx:if="{{true}}">
+                <view wx:if="{{isOptionSelected(optionText, currentQuestionIndex)}}" class="selected-indicator">✓</view>
+                <view wx:else class="unselected-indicator">□</view>
+              </view>
+            </view>
+          </block>
+        </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button class="prev-btn" disabled="{{currentQuestionIndex === 0}}" bindtap="prevQuestion">上一题</button>
+      <button wx:if="{{currentQuestionIndex < questions.length - 1}}" class="next-btn" bindtap="nextQuestion">下一题</button>
+      <button wx:else class="submit-btn" type="primary" bindtap="submitQuiz">提交答案</button>
+    </view>
+
+    <!-- 放弃答题按钮 -->
+    <view class="giveup-container">
+      <text class="giveup-btn" bindtap="giveUpQuiz">放弃答题</text>
+    </view>
+  </view>
+
+  <!-- 题目加载失败 -->
+  <view wx:else class="error-container">
+    <text class="error-text">题目加载失败，请重试</text>
+    <button type="primary" bindtap="onLoad">重新加载</button>
+  </view>
+</view>

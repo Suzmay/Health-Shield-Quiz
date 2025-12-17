@@ -1,0 +1,88 @@
+<!-- pages/privacy/privacy.wxml -->
+<view class="container">
+  <view class="header">
+    <view class="title">隐私政策</view>
+    <view class="subtitle">最后更新：2024年7月10日</view>
+  </view>
+  
+  <scroll-view class="content" scroll-y>
+    <view class="section">
+      <view class="section-title">1. 引言</view>
+      <view class="section-content">
+        <text>欢迎使用肿瘤防治答题小程序。保护您的隐私是我们的首要任务。本隐私政策旨在向您说明我们如何收集、使用、存储和保护您提供的个人信息。请您在使用我们的服务前，仔细阅读并了解本隐私政策。</text>
+      </view>
+    </view>
+    
+    <view class="section">
+      <view class="section-title">2. 信息收集与使用</view>
+      <view class="section-content">
+        <text>2.1 我们收集的信息主要用于为您提供、维护和改进我们的服务，包括但不限于：</text>
+        <view class="list-item">• 提供个性化的用户体验</view>
+        <view class="list-item">• 处理您的注册和登录请求</view>
+        <view class="list-item">• 管理您的账户信息</view>
+        <view class="list-item">• 提供答题和知识学习功能</view>
+        <view class="list-item">• 记录您的学习进度和成绩</view>
+        <view class="list-item">• 实现游戏化功能（积分、等级、排行榜）</view>
+        
+        <text class="paragraph">2.2 我们可能收集的个人信息包括：</text>
+        <view class="list-item">• 微信昵称、头像等公开信息</view>
+        <view class="list-item">• 您提供的联系方式（如邮箱）</view>
+        <view class="list-item">• 答题记录和学习数据</view>
+        <view class="list-item">• 设备信息和使用统计</view>
+      </view>
+    </view>
+    
+    <view class="section">
+      <view class="section-title">3. 数据存储与安全</view>
+      <view class="section-content">
+        <text>3.1 我们使用云开发数据库存储您的个人信息，并采取合理措施保护您的数据安全：</text>
+        <view class="list-item">• 加密存储敏感信息</view>
+        <view class="list-item">• 访问控制和权限管理</view>
+        <view class="list-item">• 定期数据备份</view>
+        <view class="list-item">• 安全审计和监控</view>
+        
+        <text class="paragraph">3.2 我们会在法律规定的期限内保留您的个人信息，或在实现收集目的所需的时间内保留。</text>
+      </view>
+    </view>
+    
+    <view class="section">
+      <view class="section-title">4. 信息共享与披露</view>
+      <view class="section-content">
+        <text>4.1 我们不会向第三方出售、出租、交换或以其他方式转让您的个人信息，但以下情况除外：</text>
+        <view class="list-item">• 获得您的明确同意</view>
+        <view class="list-item">• 遵守法律法规的要求</view>
+        <view class="list-item">• 保护我们的合法权益</view>
+        <view class="list-item">• 与我们的关联方共享（遵循相同的隐私保护标准）</view>
+      </view>
+    </view>
+    
+    <view class="section">
+      <view class="section-title">5. 您的权利</view>
+      <view class="section-content">
+        <text>您有权访问、更正、删除您的个人信息，以及限制或反对某些数据处理活动。您可以通过小程序内的设置或联系我们来行使这些权利。</text>
+      </view>
+    </view>
+    
+    <view class="section">
+      <view class="section-title">6. 未成年人保护</view>
+      <view class="section-content">
+        <text>我们特别重视对未成年人个人信息的保护。如您是18周岁以下的未成年人，在使用我们的服务前，应当事先取得您的父母或法定监护人的同意。</text>
+      </view>
+    </view>
+    
+    <view class="section">
+      <view class="section-title">7. 隐私政策的更新</view>
+      <view class="section-content">
+        <text>我们可能会不时更新本隐私政策。当政策发生重大变更时，我们会通过适当方式通知您，如小程序内公告或消息推送。</text>
+      </view>
+    </view>
+    
+    <view class="section">
+      <view class="section-title">8. 联系方式</view>
+      <view class="section-content">
+        <text>如您对本隐私政策有任何疑问或建议，请通过以下方式联系我们：</text>
+        <text class="contact-info">邮箱：contact@example.com</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>
