@@ -2,7 +2,6 @@
 const app = getApp()
 const { calculateAllQuizPassRates, getQuizPlayedCount } = require('../../../../util/quizStats.js')
 const quizListDataModule = require('../../../../mock/quiz_list.js')
-const topicCategories = require('../../../../mock/topic_categories.js')
 
 // 声明变量，稍后会从全局或本地导入
 let quizListData = [];
@@ -23,11 +22,6 @@ Page({
    * 页面的初始数据
    */
   data: {
-    quizCategories: [
-      { id: 'all', name: '全部题库' },
-      ...topicCategories.getAllCategories()
-    ],
-    selectedCategory: 'all',
     quizList: [],
     filteredQuizList: [],
     loading: false,
@@ -108,30 +102,15 @@ Page({
     }
   },
 
-  /**
-   * 选择分类
-   */
-  selectCategory(e) {
-    const categoryId = e.currentTarget.dataset.id
-    this.setData({
-      selectedCategory: categoryId
-    })
-    this.filterQuizList()
-  },
+
 
   /**
-   * 过滤题库列表
+   * 更新题库列表显示
    */
   filterQuizList() {
-    let filtered = this.data.quizList.slice()
-    
-    // 根据选中的分类过滤
-    if (this.data.selectedCategory !== 'all') {
-      filtered = filtered.filter(quiz => quiz.category === this.data.selectedCategory)
-    }
-    
-    // 按是否已作答排序，未作答的排在前面
-    filtered.sort((a, b) => {
+    // 显示所有题目，不再进行分类筛选
+    // 但保留已作答排序
+    const filtered = [...this.data.quizList].sort((a, b) => {
       if (a.isAnswered && !b.isAnswered) return 1
       if (!a.isAnswered && b.isAnswered) return -1
       return 0

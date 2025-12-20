@@ -1,7 +1,8 @@
 .container {
-  padding-bottom: 60rpx;
+  padding-bottom: 140rpx; /* 额外留白，确保底部区域可滚动显示 */
   background-color: #f8f8f8;
   position: relative;
+  min-height: 100vh; /* 保证页面内容至少与视口等高，避免无法继续下拉 */
 }
 
 /* 顶部banner样式 */
@@ -106,6 +107,16 @@
   top: 0;
   left: 0;
   animation: pulse 2s infinite;
+}
+
+/* Emoji图标样式 */
+.function-emoji {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 60rpx;
+  z-index: 1;
 }
 
 @keyframes pulse {
@@ -285,6 +296,7 @@
   border-radius: 20rpx;
   box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
   padding: 20rpx 0;
+  margin-bottom: 40rpx; /* 与下方内容留出间距，避免被遮挡 */
   overflow: visible;
 }
 
@@ -339,8 +351,12 @@
   overflow: hidden;
   text-overflow: ellipsis;
   font-size: 26rpx;
+  line-height: 1.5;
+  max-height: calc(26rpx * 1.5 * 2); /* 确保只显示两行：字体大小 * 行高 * 行数 */
   color: #333333;
   padding: 0 15rpx 5rpx;
+  word-break: break-all;
+  word-wrap: break-word;
 }
 
 /* 空状态样式 */

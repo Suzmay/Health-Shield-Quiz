@@ -1,0 +1,43 @@
+// wxs 模块：用于在 wxml 中判断选项是否被选中
+var isOptionSelected = function(optionLetter, currentQuestionIndex, userAnswers) {
+  // 参数验证
+  if (!optionLetter || typeof optionLetter !== 'string') {
+    return false;
+  }
+  
+  // 检查 userAnswers 是否为数组（wxs 中不支持 Array.isArray，使用 length 属性判断）
+  if (!userAnswers || typeof userAnswers.length !== 'number') {
+    return false;
+  }
+  
+  if (currentQuestionIndex < 0 || currentQuestionIndex >= userAnswers.length) {
+    return false;
+  }
+  
+  // 获取当前问题的答案
+  var currentAnswer = userAnswers[currentQuestionIndex];
+  if (!currentAnswer || !currentAnswer.selectedOptions) {
+    return false;
+  }
+  
+  // 检查选项是否在选中数组中
+  var selectedOptions = currentAnswer.selectedOptions;
+  // 检查是否为数组（通过 length 属性判断）
+  if (typeof selectedOptions.length !== 'number') {
+    return false;
+  }
+  
+  // 检查是否包含该选项
+  for (var i = 0; i < selectedOptions.length; i++) {
+    if (selectedOptions[i] === optionLetter) {
+      return true;
+    }
+  }
+  
+  return false;
+}
+
+module.exports = {
+  isOptionSelected: isOptionSelected
+}
+

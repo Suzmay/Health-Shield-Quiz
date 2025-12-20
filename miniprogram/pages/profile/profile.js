@@ -1,6 +1,7 @@
 // pages/profile/profile.js
 const app = getApp();
 const cloudUtil = require('../../util/cloud');
+const { getUserStats } = require('../../utils/localUserStats.js');
 
 Page({
 
@@ -36,6 +37,34 @@ Page({
    */
   onShow: function () {
     this.checkLoginStatus();
+    
+    // 加载本地用户统计数据
+    this.loadLocalUserStats();
+    
+    // 更新tabBar选中状态
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({
+        selected: 1
+      })
+    }
+  },
+  
+  /**
+   * 加载本地用户统计数据
+   */
+  loadLocalUserStats: function() {
+    const localStats = getUserStats();
+    
+    // 更新页面显示的用户统计数据
+    const userStats = this.data.userStats;
+    this.setData({
+      userStats: {
+        ...userStats,
+        totalQuestions: localStats.totalAttempts,
+        correctAnswers: localStats.correctAnswers,
+        totalScore: localStats.points
+      }
+    });
   },
 
   /**

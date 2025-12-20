@@ -1,4 +1,5 @@
 <!-- packageQuiz/pages/quiz/play/play.wxml -->
+<wxs module="optionUtils" src="./play.wxs"></wxs>
 <view class="quiz-container">
   <!-- 顶部信息栏 -->
   <view class="quiz-header">
@@ -30,8 +31,8 @@
     <!-- 题目导航 -->
     <view class="question-nav">
       <view wx:for="{{questions}}" wx:key="index"
-        class="nav-item {{currentQuestionIndex === index ? 'nav-item-active' : ''}} {{userAnswers[index].selectedOptions.length > 0 ? 'nav-item-answered' : ''}}"
-        bindtap="jumpToQuestion" data-index="{{index}}">
+        class="nav-item {{currentQuestionIndex === index ? 'nav-item-active' : ''}} {{userAnswers[index].selectedOptions.length > 0 ? 'nav-item-answered' : ''}} {{userAnswers[index].isCorrect !== null && userAnswers[index].isCorrect === true ? 'nav-item-correct' : ''}} {{userAnswers[index].isCorrect !== null && userAnswers[index].isCorrect === false ? 'nav-item-wrong' : ''}}"
+        bindtap="{{!quizLocked ? 'jumpToQuestion' : ''}}" data-index="{{index}}">
         {{index + 1}}
       </view>
     </view>
@@ -43,13 +44,6 @@
         
         <!-- 选项列表 -->
         <view class="options-container">
-          <!-- 调试信息显示 -->
-          <view class="debug-info" wx:if="{{true}}"> <!-- 设置为true显示调试信息 -->
-            <view>调试: 当前问题索引={{currentQuestionIndex}}</view>
-            <view>调试: 时间戳={{_timestamp || '未设置'}}</view>
-          </view>
-          
-          <!-- 分步检查条件，增加容错性 -->
           <block wx:if="{{!questions[currentQuestionIndex]}}">
             <view class="options-tip">题目加载中...</view>
           </block>
@@ -57,27 +51,55 @@
             <view class="options-tip">该题目暂无选项数据</view>
           </block>
           <block wx:else>
-            <!-- 再次添加调试信息 -->
-            <view class="debug-info">
-              <view>调试: 当前题目类型={{questions[currentQuestionIndex].type}}</view>
-              <view>调试: 用户答案={{userAnswers[currentQuestionIndex] && userAnswers[currentQuestionIndex].selectedOptions ? userAnswers[currentQuestionIndex].selectedOptions : '无'}}</view>
+
+            
+            <!-- 直接枚举四个选项，确保选中效果一致 -->
+            <view 
+                wx:if="{{questions[currentQuestionIndex] && questions[currentQuestionIndex].options[0]}}"
+                class="option-item {{optionUtils.isOptionSelected('A', currentQuestionIndex, userAnswers) ? 'option-selected' : ''}} {{quizLocked ? 'option-locked' : ''}}"
+                bindtap="{{!quizLocked ? 'handleOptionTap' : ''}}" 
+                data-question-index="{{currentQuestionIndex}}" 
+                data-option-index="0"
+                data-option-text="{{questions[currentQuestionIndex].options[0]}}">
+                <view class="option-marker">A</view>
+                <view class="option-text">{{questions[currentQuestionIndex].options[0]}}</view>
+                <view class="option-check" wx:if="{{optionUtils.isOptionSelected('A', currentQuestionIndex, userAnswers)}}">✓</view>
             </view>
             
-            <view wx:for="{{questions[currentQuestionIndex].options}}" wx:key="index" wx:for-item="optionText"
-              class="option-item {{isOptionSelected(optionText, currentQuestionIndex) ? 'option-selected' : ''}} {{_timestamp}}"
-              bindtap="handleOptionTap"
-              data-option-text="{{optionText}}"
-              data-question-index="{{currentQuestionIndex}}"
-              data-option-index="{{index}}">
-              <!-- 固定ABCD选项前缀在圆形中 -->
-              <view class="option-marker">{{['A', 'B', 'C', 'D'][index] || ''}}</view>
-              <view class="option-text">{{optionText || ''}}</view>
-              
-              <!-- 添加调试指示器，直观显示选中状态 -->
-              <view class="debug-indicator" wx:if="{{true}}">
-                <view wx:if="{{isOptionSelected(optionText, currentQuestionIndex)}}" class="selected-indicator">✓</view>
-                <view wx:else class="unselected-indicator">□</view>
-              </view>
+            <view 
+                wx:if="{{questions[currentQuestionIndex] && questions[currentQuestionIndex].options[1]}}"
+                class="option-item {{optionUtils.isOptionSelected('B', currentQuestionIndex, userAnswers) ? 'option-selected' : ''}} {{quizLocked ? 'option-locked' : ''}}"
+                bindtap="{{!quizLocked ? 'handleOptionTap' : ''}}" 
+                data-question-index="{{currentQuestionIndex}}" 
+                data-option-index="1"
+                data-option-text="{{questions[currentQuestionIndex].options[1]}}">
+                <view class="option-marker">B</view>
+                <view class="option-text">{{questions[currentQuestionIndex].options[1]}}</view>
+                <view class="option-check" wx:if="{{optionUtils.isOptionSelected('B', currentQuestionIndex, userAnswers)}}">✓</view>
+            </view>
+            
+            <view 
+                wx:if="{{questions[currentQuestionIndex] && questions[currentQuestionIndex].options[2]}}"
+                class="option-item {{optionUtils.isOptionSelected('C', currentQuestionIndex, userAnswers) ? 'option-selected' : ''}} {{quizLocked ? 'option-locked' : ''}}"
+                bindtap="{{!quizLocked ? 'handleOptionTap' : ''}}" 
+                data-question-index="{{currentQuestionIndex}}" 
+                data-option-index="2"
+                data-option-text="{{questions[currentQuestionIndex].options[2]}}">
+                <view class="option-marker">C</view>
+                <view class="option-text">{{questions[currentQuestionIndex].options[2]}}</view>
+                <view class="option-check" wx:if="{{optionUtils.isOptionSelected('C', currentQuestionIndex, userAnswers)}}">✓</view>
+            </view>
+            
+            <view 
+                wx:if="{{questions[currentQuestionIndex] && questions[currentQuestionIndex].options[3]}}"
+                class="option-item {{optionUtils.isOptionSelected('D', currentQuestionIndex, userAnswers) ? 'option-selected' : ''}} {{quizLocked ? 'option-locked' : ''}}"
+                bindtap="{{!quizLocked ? 'handleOptionTap' : ''}}" 
+                data-question-index="{{currentQuestionIndex}}" 
+                data-option-index="3"
+                data-option-text="{{questions[currentQuestionIndex].options[3]}}">
+                <view class="option-marker">D</view>
+                <view class="option-text">{{questions[currentQuestionIndex].options[3]}}</view>
+                <view class="option-check" wx:if="{{optionUtils.isOptionSelected('D', currentQuestionIndex, userAnswers)}}">✓</view>
             </view>
           </block>
         </view>
@@ -87,7 +109,63 @@
     <view class="action-buttons">
       <button class="prev-btn" disabled="{{currentQuestionIndex === 0}}" bindtap="prevQuestion">上一题</button>
       <button wx:if="{{currentQuestionIndex < questions.length - 1}}" class="next-btn" bindtap="nextQuestion">下一题</button>
-      <button wx:else class="submit-btn" type="primary" bindtap="submitQuiz">提交答案</button>
+      <button wx:else class="submit-btn" type="primary" bindtap="submitQuiz">进行结算</button>
+      <!-- 提交答案/关闭解析按钮 -->
+      <button class="compare-btn" 
+              bindtap="submitCurrentAnswer" 
+              type="default"
+              plain="{{!showAnswerComparison}}">
+        {{showAnswerComparison ? '关闭解析' : '提交答案'}}
+      </button>
+    </view>
+    
+    <!-- 答案对比显示区域 -->
+    <view class="answer-comparison" wx:if="{{showAnswerComparison && currentAnswerComparison}}">
+      <view class="comparison-header">
+        <view class="comparison-title">题目 {{currentAnswerComparison.questionIndex}} - 答案对比</view>
+        <view class="comparison-status {{currentAnswerComparison.isCorrect ? 'correct' : 'wrong'}}">
+          {{currentAnswerComparison.isCorrect ? '✅ 回答正确' : '❌ 回答错误'}}
+        </view>
+      </view>
+      
+      <view class="comparison-content">
+        <view class="comparison-item">
+          <view class="comparison-label">题目类型:</view>
+          <view class="comparison-value">{{currentAnswerComparison.questionType}}</view>
+        </view>
+        
+        <view class="comparison-item">
+          <view class="comparison-label">您的答案:</view>
+          <view class="comparison-value">
+            <view wx:if="{{currentAnswerComparison.userAnswer.length > 0}}" class="answer-tags">
+              <view wx:for="{{currentAnswerComparison.userAnswer}}" 
+                    wx:key="index" 
+                    class="answer-tag"
+                    wx:for-item="option">
+                {{option}}
+              </view>
+            </view>
+            <view wx:else class="no-answer">未选择答案</view>
+          </view>
+        </view>
+        
+        <view class="comparison-item">
+          <view class="comparison-label">正确答案:</view>
+          <view class="comparison-value correct-answer-tags">
+            <view wx:for="{{currentAnswerComparison.correctAnswer}}" 
+                  wx:key="index" 
+                  class="correct-answer-tag"
+                  wx:for-item="option">
+                {{option}}
+            </view>
+          </view>
+        </view>
+        
+        <view class="explanation-section" wx:if="{{currentAnswerComparison.explanation}}">
+          <view class="explanation-title">解析:</view>
+          <view class="explanation-content">{{currentAnswerComparison.explanation}}</view>
+        </view>
+      </view>
     </view>
 
     <!-- 放弃答题按钮 -->

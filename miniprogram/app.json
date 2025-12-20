@@ -240,18 +240,19 @@
     "backgroundColor": "#f8f8f8"
   },
   "tabBar": {
+    "custom": true,
     "color": "#666666",
     "selectedColor": "#007aff",
     "backgroundColor": "#ffffff",
     "list": [
       {
-        "pagePath": "pages/index/index",
-        "text": "首页"
-      },
-      {
-        "pagePath": "pages/profile/profile",
-        "text": "我的"
-      }
+          "pagePath": "pages/index/index",
+          "text": "首页"
+        },
+        {
+          "pagePath": "pages/profile/profile",
+          "text": "我的"
+        }
     ]
   },
   "networkTimeout": {

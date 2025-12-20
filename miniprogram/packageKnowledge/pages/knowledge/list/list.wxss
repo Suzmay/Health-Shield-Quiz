@@ -30,6 +30,10 @@
   margin-bottom: 25rpx;
   transition: transform 0.3s ease;
   cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 .knowledge-item-hover {
@@ -44,6 +48,8 @@
   overflow: hidden;
   box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
   transition: box-shadow 0.3s ease;
+  position: relative;
+  height: 100%;
 }
 
 .knowledge-item-hover .knowledge-card {
@@ -71,8 +77,15 @@
   overflow: hidden;
   text-overflow: ellipsis;
   font-size: 26rpx;
+  line-height: 1.5;
+  height: calc(26rpx * 1.5 * 2); /* 使用固定高度替代max-height */
   color: #333333;
   padding: 0 16rpx 16rpx;
+  word-break: break-all;
+  word-wrap: break-word;
+  position: relative;
+  white-space: normal;
+  box-sizing: border-box;
 }
 
 

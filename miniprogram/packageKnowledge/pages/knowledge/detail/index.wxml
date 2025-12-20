@@ -16,17 +16,18 @@
         <text class="date">{{knowledgeDetail.publishDate}}</text>
       </view>
       <view class="action-buttons">
-        <button open-type="share" class="action-btn share-btn" size="mini">
-          <icon type="share" size="20"></icon>
-          <text>分享</text>
+        <button class="action-btn share-btn" size="mini" bindtap="onShareTap" catchtap="onShareTap">
+          <image src="/image/knowledge/share.png" style="width: 40rpx; height: 40rpx; margin-right: 4rpx; filter: brightness(0) saturate(100%) invert(45%) sepia(93%) saturate(1352%) hue-rotate(188deg) brightness(101%) contrast(101%);"></image>
+          <text style="color: #1989fa;">分享</text>
         </button>
-        <button class="action-btn favorite-btn" size="mini" bindtap="onFavoriteToggle">
-          <icon 
-            type="{{isFavorite ? 'success' : 'heart'}}" 
-            size="20" 
-            color="{{isFavorite ? '#ff4757' : '#333'}}"
-          ></icon>
-          <text>{{isFavorite ? '已收藏' : '收藏'}}</text>
+        <!-- 隐藏的分享按钮，用于触发分享 -->
+        <button id="hiddenShareBtn" open-type="share" style="display: none;"></button>
+        <button class="action-btn favorite-btn" size="mini" bindtap="onFavoriteToggle" catchtap="onFavoriteToggle">
+          <image 
+            src="/image/knowledge/favourite.png" 
+            style="width: 40rpx; height: 40rpx; margin-right: 4rpx; {{isFavorite ? 'filter: brightness(0) saturate(100%) invert(20%) sepia(95%) saturate(7151%) hue-rotate(340deg) brightness(99%) contrast(101%);' : 'opacity: 0.5;'}}"
+          ></image>
+          <text style="color: {{isFavorite ? '#ff4757' : '#666'}}">{{isFavorite ? '已收藏' : '收藏'}}</text>
         </button>
       </view>
     </view>
@@ -133,17 +134,18 @@
 
   <!-- 底部固定操作栏 -->
   <view wx:if="{{scrollTop > 300 && knowledgeDetail}}" class="bottom-actions">
-    <button open-type="share" class="action-btn share-btn">
-      <icon type="share" size="20"></icon>
-      <text>分享</text>
+    <button class="action-btn share-btn" bindtap="onShareTap" catchtap="onShareTap">
+      <image src="/image/knowledge/share.png" style="width: 40rpx; height: 40rpx; filter: brightness(0) saturate(100%) invert(45%) sepia(93%) saturate(1352%) hue-rotate(188deg) brightness(101%) contrast(101%);"></image>
+      <text style="color: #1989fa;">分享</text>
     </button>
-    <button class="action-btn favorite-btn" bindtap="onFavoriteToggle">
-      <icon 
-        type="{{isFavorite ? 'success' : 'heart'}}" 
-        size="20" 
-        color="{{isFavorite ? '#ff4757' : '#333'}}"
-      ></icon>
-      <text>{{isFavorite ? '已收藏' : '收藏'}}</text>
+    <!-- 隐藏的分享按钮，用于触发分享 -->
+    <button id="hiddenShareBtnBottom" open-type="share" style="display: none;"></button>
+    <button class="action-btn favorite-btn" bindtap="onFavoriteToggle" catchtap="onFavoriteToggle">
+      <image 
+        src="/image/knowledge/favourite.png" 
+        style="width: 40rpx; height: 40rpx; {{isFavorite ? 'filter: brightness(0) saturate(100%) invert(20%) sepia(95%) saturate(7151%) hue-rotate(340deg) brightness(99%) contrast(101%);' : 'opacity: 0.5;'}}"
+      ></image>
+      <text style="color: {{isFavorite ? '#ff4757' : '#666'}}">{{isFavorite ? '已收藏' : '收藏'}}</text>
     </button>
   </view>
 </view>

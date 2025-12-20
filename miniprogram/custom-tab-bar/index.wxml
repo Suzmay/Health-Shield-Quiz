@@ -1,0 +1,14 @@
+<view class="tab-bar">
+  <view class="tab-bar-item {{selected === 0 ? 'active' : ''}}" bindtap="switchTab" data-index="0" data-path="/pages/index/index">
+    <view class="tab-icon">
+      <text class="tab-emoji">🏠</text>
+    </view>
+    <view class="tab-text">首页</view>
+  </view>
+  <view class="tab-bar-item {{selected === 1 ? 'active' : ''}}" bindtap="switchTab" data-index="1" data-path="/pages/profile/profile">
+    <view class="tab-icon">
+      <text class="tab-emoji">👤</text>
+    </view>
+    <view class="tab-text">我的</view>
+  </view>
+</view>

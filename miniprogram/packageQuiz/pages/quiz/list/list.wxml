@@ -4,17 +4,7 @@
     <text class="page-title">所有题目</text>
   </view>
   
-  <!-- 分类筛选 -->
-  <view class="category-filter">
-    <scroll-view scroll-x="true" enable-flex="true" class="category-scroll">
-      <view class="category-item {{selectedCategory === 'all' ? 'active' : ''}}" 
-            wx:for="{{quizCategories}}" wx:key="id" 
-            data-id="{{item.id}}" 
-            bindtap="selectCategory">
-        {{item.name}}
-      </view>
-    </scroll-view>
-  </view>
+
   
   <!-- 题目列表 -->
   <scroll-view class="quiz-list" scroll-y="true">
@@ -27,9 +17,18 @@
             <text class="quiz-question-count">{{item.questionCount || 10}}题</text>
             <text class="quiz-time-limit">{{item.estimatedTime || '30分钟'}}</text>
           </view>
+          <!-- 题库标签 -->
+          <view class="quiz-topics" wx:if="{{item.topics && item.topics.length > 0}}">
+            <view class="topic-tag" wx:for="{{item.topics}}" wx:key="index">
+              {{item}}
+            </view>
+          </view>
         </view>
-        <view class="{{item.isAnswered ? 'restart-btn' : 'start-btn'}}" bindtap="startQuiz" data-id="{{item._id}}">
-          {{item.isAnswered ? '重新答题' : '开始'}}
+        <view class="button-container">
+          <view class="{{item.isAnswered ? 'restart-btn' : 'start-btn'}}" bindtap="startQuiz" data-id="{{item._id}}">
+            {{item.isAnswered ? '重新答题' : '开始'}}
+          </view>
+          <text class="highest-score" wx:if="{{item.isAnswered && item.score > 0}}">最高分: {{item.score}}分</text>
         </view>
       </view>
     </block>

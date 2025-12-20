@@ -5,16 +5,19 @@
 page {
   background-color: var(--weui-BG-1);
   height: 100%;
+  min-height: 100vh;
   /* font-size: 16px; */
   font-size: 16px;
   line-height: 1.6;
   color: var(--weui-FG-0);
   display: flex;
   justify-content: center;
+  overflow-y: auto; /* 允许页面整体滚动，避免内容被截断 */
 }
 page>view {
   width: 100vw;
   max-width: 600px;
+  min-height: 100vh; /* 保证内容区域至少与视口等高，便于继续向下滚动 */
 }
 checkbox, radio{
   margin-right: 5px;

@@ -178,15 +178,24 @@ Page({
 
   // 加载收藏状态
   loadFavoriteStatus: function() {
-    // 模拟收藏状态数据
-    const mockFavoriteMap = {
-      '1': true,
-      '3': true
-    };
+    try {
+      // 从本地存储获取收藏状态
+      const favorites = wx.getStorageSync('knowledgeFavorites') || [];
+      const favoriteMap = {};
+      
+      // 将收藏ID数组转换为映射对象
+      favorites.forEach(id => {
+        favoriteMap[id] = true;
+      });
+      
+      this.setData({ favoriteMap });
+    } catch (e) {
+      console.error('读取收藏状态失败:', e);
+      // 如果读取失败，使用空对象
+      this.setData({ favoriteMap: {} });
+    }
     
-    this.setData({ favoriteMap: mockFavoriteMap });
-    
-    // 实际的云函数调用方式
+    // 实际的云函数调用方式可以保留，用于真实项目环境
     /*
     wx.cloud.callFunction({
       name: 'getUserFavorites',
@@ -250,14 +259,47 @@ Page({
 
   // 点击收藏/取消收藏
   onFavoriteToggle: function(e) {
+    // 阻止事件冒泡，避免触发父元素的点击事件
+    if (e) {
+      e.stopPropagation();
+    }
+    
     const knowledgeId = e.currentTarget.dataset.id;
     const isFavorite = this.data.favoriteMap[knowledgeId];
     const favoriteMap = { ...this.data.favoriteMap };
-    favoriteMap[knowledgeId] = !isFavorite;
     
+    // 立即更新UI状态，实现即时反馈
+    favoriteMap[knowledgeId] = !isFavorite;
     this.setData({ favoriteMap });
     
-    // 实际的云函数调用方式
+    // 显示操作提示
+    wx.showToast({
+      title: isFavorite ? '已取消收藏' : '收藏成功',
+      icon: 'success',
+      duration: 2000
+    });
+    
+    // 保存到本地存储，实现持久化
+    try {
+      let favorites = wx.getStorageSync('knowledgeFavorites') || [];
+      if (isFavorite) {
+        // 取消收藏：从数组中移除
+        favorites = favorites.filter(id => id !== knowledgeId);
+      } else {
+        // 添加收藏：添加到数组中
+        if (!favorites.includes(knowledgeId)) {
+          favorites.push(knowledgeId);
+        }
+      }
+      wx.setStorageSync('knowledgeFavorites', favorites);
+    } catch (err) {
+      console.error('本地存储收藏状态失败:', err);
+      // 如果存储失败，恢复原状态
+      favoriteMap[knowledgeId] = isFavorite;
+      this.setData({ favoriteMap });
+    }
+    
+    // 实际的云函数调用方式可以保留，用于真实项目环境
     /*
     wx.cloud.callFunction({
       name: isFavorite ? 'cancelFavorite' : 'addFavorite',
@@ -265,13 +307,9 @@ Page({
         knowledgeId: knowledgeId,
         type: 'knowledge'
       },
-      success: res => {
-        wx.showToast({ title: isFavorite ? '取消收藏成功' : '收藏成功' });
-      },
       fail: err => {
         console.error('收藏操作失败:', err);
-        wx.showToast({ title: '操作失败', icon: 'none' });
-        // 恢复原状态
+        // 可以选择在云端失败时是否回滚UI状态
         favoriteMap[knowledgeId] = isFavorite;
         this.setData({ favoriteMap });
       }

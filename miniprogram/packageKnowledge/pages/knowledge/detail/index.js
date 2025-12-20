@@ -32,6 +32,53 @@ Page({
     this.checkFavoriteStatus();
   },
 
+  // 点击分享按钮
+  onShareTap: function(e) {
+    // 阻止事件冒泡
+    if (e && typeof e.stopPropagation === 'function') {
+      e.stopPropagation();
+    }
+    
+    // 检查登录状态
+    const app = getApp();
+    const userInfo = wx.getStorageSync('userInfo');
+    const isLoggedIn = app.globalData.isLoggedIn || !!userInfo;
+    
+    if (!isLoggedIn) {
+      // 未登录，跳转到登录页面
+      wx.showModal({
+        title: '提示',
+        content: '请先登录后再分享',
+        showCancel: true,
+        confirmText: '去登录',
+        cancelText: '取消',
+        success: (res) => {
+          if (res.confirm) {
+            wx.navigateTo({
+              url: '/pages/login/login?from=knowledge'
+            });
+          }
+        }
+      });
+      return;
+    }
+    
+    // 已登录，触发隐藏的分享按钮
+    const query = wx.createSelectorQuery();
+    query.select('#hiddenShareBtn').boundingClientRect();
+    query.exec((res) => {
+      if (res[0]) {
+        // 模拟点击隐藏的分享按钮
+        // 注意：微信小程序无法直接程序化触发分享，所以提示用户使用右上角菜单
+        wx.showToast({
+          title: '请点击右上角菜单分享',
+          icon: 'none',
+          duration: 2000
+        });
+      }
+    });
+  },
+
   onShareAppMessage: function() {
     return {
       title: this.data.knowledgeDetail?.title || '肿瘤防治知识',
@@ -241,12 +288,18 @@ Page({
 
   // 检查收藏状态
   checkFavoriteStatus: function() {
-    // 模拟收藏状态
-    const mockIsFavorite = this.data.knowledgeId === '1' || this.data.knowledgeId === '3';
+    try {
+      // 从本地存储获取收藏状态
+      const favorites = wx.getStorageSync('knowledgeFavorites') || [];
+      const isFavorite = favorites.includes(this.data.knowledgeId);
+      
+      this.setData({ isFavorite });
+    } catch (e) {
+      console.error('读取收藏状态失败:', e);
+      this.setData({ isFavorite: false });
+    }
     
-    this.setData({ isFavorite: mockIsFavorite });
-    
-    // 实际的云函数调用方式
+    // 实际的云函数调用方式可以保留，用于真实项目环境
     /*
     wx.cloud.callFunction({
       name: 'checkFavorite',
@@ -276,16 +329,51 @@ Page({
   },
 
   // 切换收藏状态
-  onFavoriteToggle: function() {
+  onFavoriteToggle: function(e) {
+    // 阻止事件冒泡
+    if (e) {
+      e.stopPropagation();
+    }
+    
     const isFavorite = this.data.isFavorite;
     const favoriteCount = this.data.favoriteCount;
     
+    // 立即更新UI状态，实现即时反馈
     this.setData({
       isFavorite: !isFavorite,
       favoriteCount: isFavorite ? favoriteCount - 1 : favoriteCount + 1
     });
     
-    // 实际的云函数调用方式
+    // 显示操作提示
+    wx.showToast({
+      title: isFavorite ? '已取消收藏' : '收藏成功',
+      icon: 'success',
+      duration: 2000
+    });
+    
+    // 保存到本地存储，实现持久化
+    try {
+      let favorites = wx.getStorageSync('knowledgeFavorites') || [];
+      if (isFavorite) {
+        // 取消收藏：从数组中移除
+        favorites = favorites.filter(id => id !== this.data.knowledgeId);
+      } else {
+        // 添加收藏：添加到数组中
+        if (!favorites.includes(this.data.knowledgeId)) {
+          favorites.push(this.data.knowledgeId);
+        }
+      }
+      wx.setStorageSync('knowledgeFavorites', favorites);
+    } catch (e) {
+      console.error('本地存储收藏状态失败:', e);
+      // 如果存储失败，恢复原状态
+      this.setData({
+        isFavorite: isFavorite,
+        favoriteCount: favoriteCount
+      });
+    }
+    
+    // 实际的云函数调用方式可以保留，用于真实项目环境
     /*
     wx.cloud.callFunction({
       name: isFavorite ? 'cancelFavorite' : 'addFavorite',

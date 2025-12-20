@@ -219,21 +219,26 @@
 /* 操作按钮 */
 .action-buttons {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 40rpx;
 }
 
 .btn {
-  width: 48%;
-  height: 90rpx;
-  line-height: 90rpx;
+  width: 35%;
+  height: 88rpx;
+  line-height: 88rpx;
   font-size: 32rpx;
-  border-radius: 10rpx;
+  border-radius: 44rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: none;
 }
 
 .retry-btn {
   background-color: #FF9800;
   color: #fff;
-  border: none;
   box-shadow: 0 2rpx 10rpx rgba(255, 152, 0, 0.3);
 }
 
@@ -244,4 +249,8 @@
 .primary-btn {
   background-color: #1890ff;
   color: #fff;
+}
+
+.primary-btn:active {
+  background-color: #096dd9;
 }

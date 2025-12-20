@@ -94,16 +94,18 @@
   <view class="recent-records" wx:if="{{!isMatching && !isMatched}}">
     <text class="section-title">最近战绩</text>
     <view class="records-list">
-      <view wx:if="{{recentRecords.length > 0}}" class="record-item" wx:for="{{recentRecords}}" wx:key="index">
-        <view class="record-result {{item.result === 'win' ? 'win' : 'lose'}}">
-          {{item.result === 'win' ? '胜利' : '失败'}}
+      <block wx:if="{{recentRecords.length > 0}}">
+        <view class="record-item" wx:for="{{recentRecords}}" wx:key="index">
+          <view class="record-result {{item.result === 'win' ? 'win' : 'lose'}}">
+            {{item.result === 'win' ? '胜利' : '失败'}}
+          </view>
+          <view class="record-details">
+            <text class="record-opponent">{{item.opponentName || '对手'}}</text>
+            <text class="record-score">{{item.userScore}}:{{item.opponentScore}}</text>
+            <text class="record-time">{{item.matchTime}}</text>
+          </view>
         </view>
-        <view class="record-details">
-          <text class="record-opponent">{{item.opponentName || '对手'}}</text>
-          <text class="record-score">{{item.userScore}}:{{item.opponentScore}}</text>
-          <text class="record-time">{{item.matchTime}}</text>
-        </view>
-      </view>
+      </block>
       <view wx:else class="no-records">
         <text>暂无对战记录</text>
       </view>

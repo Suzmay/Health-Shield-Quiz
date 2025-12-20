@@ -129,6 +129,9 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
+  max-height: calc(32rpx * 1.4 * 2); /* 确保只显示两行：字体大小 * 行高 * 行数 */
+  word-break: break-all;
+  word-wrap: break-word;
 }
 
 .knowledge-summary {
@@ -173,6 +176,15 @@
   right: 20rpx;
   padding: 10rpx;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.favorite-text {
+  font-size: 20rpx;
+  margin-top: 4rpx;
 }
 
 /* 加载状态 */

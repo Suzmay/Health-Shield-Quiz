@@ -1,6 +1,7 @@
 // packageKnowledge/pages/knowledge/detail/detail.js
 
 const knowledgeData = require('../../../../mock/knowledge.js');
+const { readArticle } = require('../../../../utils/localUserStats.js');
 
 Page({
 
@@ -18,7 +19,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad(options) {
-    const knowledgeId = options.knowledgeId || 'default';
+    const knowledgeId = options.id || options.knowledgeId || 'default';
     this.loadKnowledgeDetail(knowledgeId);
   },
 
@@ -55,6 +56,9 @@ Page({
       
       if (knowledgeDetail) {
         knowledgeDetail.readCount += 1;
+        
+        // 处理首次阅读加分逻辑
+        this.handleFirstTimeReading(knowledgeId);
       }
     }, 800);
   },
@@ -62,33 +66,96 @@ Page({
   /**
    * 切换收藏状态
    */
-  toggleFavorite() {
-    if (!this.data.knowledgeDetail) return;
-    
-    let favorites = wx.getStorageSync('knowledgeFavorites') || [];
-    const knowledgeId = this.data.knowledgeDetail.id;
-    
-    if (this.data.isFavorite) {
-      // 取消收藏
-      favorites = favorites.filter(id => id !== knowledgeId);
-    } else {
-      // 添加收藏
-      favorites.push(knowledgeId);
+  toggleFavorite(e) {
+    // 阻止事件冒泡
+    if (e && typeof e.stopPropagation === 'function') {
+      e.stopPropagation();
     }
     
-    wx.setStorageSync('knowledgeFavorites', favorites);
+    if (!this.data.knowledgeDetail) return;
     
+    const isFavorite = this.data.isFavorite;
+    const knowledgeId = this.data.knowledgeDetail.id;
+    
+    // 立即更新UI状态
     this.setData({
-      isFavorite: !this.data.isFavorite,
-      'knowledgeDetail.likeCount': this.data.isFavorite 
+      isFavorite: !isFavorite,
+      'knowledgeDetail.likeCount': isFavorite 
         ? this.data.knowledgeDetail.likeCount - 1 
         : this.data.knowledgeDetail.likeCount + 1
     });
     
+    // 显示操作提示
     wx.showToast({
-      title: this.data.isFavorite ? '已取消收藏' : '收藏成功',
+      title: isFavorite ? '已取消收藏' : '收藏成功',
       icon: 'success',
-      duration: 1500
+      duration: 2000
+    });
+    
+    // 保存到本地存储
+    try {
+      let favorites = wx.getStorageSync('knowledgeFavorites') || [];
+      if (isFavorite) {
+        // 取消收藏：从数组中移除
+        favorites = favorites.filter(id => id !== knowledgeId);
+      } else {
+        // 添加收藏：添加到数组中
+        if (!favorites.includes(knowledgeId)) {
+          favorites.push(knowledgeId);
+        }
+      }
+      wx.setStorageSync('knowledgeFavorites', favorites);
+    } catch (e) {
+      console.error('本地存储收藏状态失败:', e);
+      // 如果存储失败，恢复原状态
+      this.setData({
+        isFavorite: isFavorite,
+        'knowledgeDetail.likeCount': isFavorite 
+          ? this.data.knowledgeDetail.likeCount + 1 
+          : this.data.knowledgeDetail.likeCount - 1
+      });
+    }
+  },
+
+  /**
+   * 点击分享按钮
+   */
+  onShareTap(e) {
+    // 阻止事件冒泡
+    if (e && typeof e.stopPropagation === 'function') {
+      e.stopPropagation();
+    }
+    
+    // 检查登录状态
+    const app = getApp();
+    const userInfo = wx.getStorageSync('userInfo');
+    const isLoggedIn = app.globalData.isLoggedIn || !!userInfo;
+    
+    if (!isLoggedIn) {
+      // 未登录，跳转到登录页面
+      wx.showModal({
+        title: '提示',
+        content: '请先登录后再分享',
+        showCancel: true,
+        confirmText: '去登录',
+        cancelText: '取消',
+        success: (res) => {
+          if (res.confirm) {
+            wx.navigateTo({
+              url: '/pages/login/login?from=knowledge'
+            });
+          }
+        }
+      });
+      return;
+    }
+    
+    // 已登录，提示用户使用右上角菜单分享
+    // 注意：微信小程序无法程序化触发分享弹窗，只能通过用户点击右上角菜单或open-type="share"的button
+    wx.showToast({
+      title: '请点击右上角菜单分享',
+      icon: 'none',
+      duration: 2000
     });
   },
 
@@ -111,9 +178,28 @@ Page({
   },
 
   /**
-   * 返回上一页
+   * 处理首次阅读加分逻辑
    */
-  goBack() {
-    wx.navigateBack();
-  }
+  handleFirstTimeReading(knowledgeId) {
+    // 获取已阅读文章记录
+    let readArticles = wx.getStorageSync('readArticles') || [];
+    
+    // 检查是否已阅读过该文章
+    if (!readArticles.includes(knowledgeId)) {
+      // 首次阅读，添加3分
+      readArticle();
+      
+      // 将文章ID添加到已阅读列表
+      readArticles.push(knowledgeId);
+      wx.setStorageSync('readArticles', readArticles);
+      
+      // 显示首次阅读奖励提示
+      wx.showToast({
+        title: '首次阅读获得3分',
+        icon: 'success',
+        duration: 2000
+      });
+    }
+  },
+
 });

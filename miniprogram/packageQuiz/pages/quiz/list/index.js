@@ -63,7 +63,6 @@ Page({
       categoryName: categoryNameMap[item.category] || '其他',
       questionCount: item.questionCount,
       difficulty: item.difficulty,
-      coverImage: item.coverImage || '/image/quiz/default.png',
       passRate: item.passRate,
       playedCount: item.playedCount || 0,
       estimatedTime: item.estimatedTime

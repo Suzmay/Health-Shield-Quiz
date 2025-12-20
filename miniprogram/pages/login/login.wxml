@@ -6,47 +6,11 @@
     <text class="slogan">学习知识，守护健康</text>
   </view>
 
-  <!-- 登录表单 -->
-  <view class="form-container">
-    <view class="form-group">
-      <view class="input-wrapper">
-        <image class="input-icon" src="/image/user_icon.png"></image>
-        <input type="text" placeholder="请输入用户名" bindinput="onUsernameInput" value="{{username}}" />
-      </view>
-    </view>
-
-    <view class="form-group">
-      <view class="input-wrapper">
-        <image class="input-icon" src="/image/password_icon.png"></image>
-        <input type="password" placeholder="请输入密码" bindinput="onPasswordInput" value="{{password}}" password="{{!showPassword}}" />
-        <image class="password-toggle" src="{{showPassword ? '/image/eye_open.png' : '/image/eye_close.png'}}" bindtap="togglePasswordVisibility"></image>
-      </view>
-    </view>
-
-    <view class="login-options">
-      <view class="remember-wrapper">
-        <checkbox checked="{{rememberMe}}" bindtap="toggleRememberMe"></checkbox>
-        <text>记住我</text>
-      </view>
-      <text class="forget-password" bindtap="navigateToForgotPassword">忘记密码？</text>
-    </view>
-
-    <button class="login-btn" bindtap="login">登录</button>
-
-    <button class="register-btn" type="default" bindtap="navigateToRegister">注册账号</button>
-
-    <!-- 第三方登录 -->
-    <view class="third-party-login">
-      <view class="line"></view>
-      <text class="third-party-text">其他登录方式</text>
-      <view class="line"></view>
-    </view>
-
-    <view class="third-party-icons">
-      <view class="icon-item" bindtap="wechatLogin">
-        <image src="/image/wechat_icon.png"></image>
-        <text>微信登录</text>
-      </view>
+  <!-- 微信登录 -->
+  <view class="wechat-login-container">
+    <view class="icon-item" bindtap="wechatLogin">
+      <image src="/image/icon64_appwx_logo.png"></image>
+      <text>微信登录</text>
     </view>
   </view>
 

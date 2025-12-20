@@ -15,6 +15,7 @@
       <view class="function-item" bindtap="goToQuizList" hover-class="function-item-hover">
         <view class="function-icon quiz-icon">
           <view class="function-circle"></view>
+          <text class="function-emoji">📝</text>
         </view>
         <text class="function-name">快速答题</text>
       </view>
@@ -23,6 +24,7 @@
       <view class="function-item" bindtap="goToKnowledgeList" hover-class="function-item-hover">
         <view class="function-icon knowledge-icon">
           <view class="function-circle"></view>
+          <text class="function-emoji">📚</text>
         </view>
         <text class="function-name">知识学习</text>
       </view>
@@ -31,6 +33,7 @@
       <view class="function-item" bindtap="goToBattleMatch" hover-class="function-item-hover">
         <view class="function-icon battle-icon">
           <view class="function-circle"></view>
+          <text class="function-emoji">⚔️</text>
         </view>
         <text class="function-name">实时对战</text>
       </view>
@@ -39,6 +42,7 @@
       <view class="function-item" bindtap="goToRanking" hover-class="function-item-hover">
         <view class="function-icon ranking-icon">
           <view class="function-circle"></view>
+          <text class="function-emoji">🏆</text>
         </view>
         <text class="function-name">排行榜</text>
       </view>

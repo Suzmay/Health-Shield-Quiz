@@ -119,9 +119,21 @@
 }
 
 .nav-item-answered {
-  background-color: #f9f0ff;
-  color: #722ed1;
-}
+    background-color: #f9f0ff;
+    color: #722ed1;
+  }
+  
+  /* 正确题目样式 */
+  .nav-item-correct {
+    background-color: #F6FFED;
+    color: #52C41A;
+  }
+  
+  /* 错误题目样式 */
+  .nav-item-wrong {
+    background-color: #FFF2F0;
+    color: #FF4D4F;
+  }
 
 /* 当前题目 */
 .question-section {
@@ -152,56 +164,40 @@
   gap: 20rpx;
 }
 
-/* 调试信息样式 */
-.debug-info {
-  background-color: #f0f0f0;
-  padding: 15rpx;
-  margin-bottom: 20rpx;
-  border-radius: 8rpx;
-  border-left: 4rpx solid #07c160;
-  font-size: 24rpx;
-  color: #666;
+
+
+/* 选项样式 - 优化视觉反馈 */
+.option-selected {
+  background-color: #e6f7ff;
+  border-color: #1890ff;
 }
 
-.debug-info view {
-  margin: 5rpx 0;
+/* 选项锁定状态样式 */
+.option-locked {
+  opacity: 0.8;
+  pointer-events: none;
 }
 
-/* 调试指示器样式 */
-.debug-indicator {
+.option-check {
   position: absolute;
-  right: 20rpx;
+  right: 30rpx;
   top: 50%;
   transform: translateY(-50%);
-  width: 40rpx;
-  height: 40rpx;
+  color: #1890ff;
+  font-weight: bold;
+  font-size: 32rpx;
+}
+.option-item {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
-}
-
-.selected-indicator {
-  color: #07c160;
-  font-size: 32rpx;
-  font-weight: bold;
-}
-
-.unselected-indicator {
-  color: #999;
-  font-size: 32rpx;
-}
-
-/* 选项样式 - 改进选中效果 */
-.option-item {
-  display: flex;
-  align-items: flex-start;
   padding: 24rpx;
   border: 2rpx solid #e8e8e8;
-  border-radius: 12rpx;
-  transition: all 0.3s ease;
-  position: relative;
+  border-radius: 16rpx;
+  transition: all 0.2s ease;
   background-color: #fff;
   margin-bottom: 20rpx;
+  box-sizing: border-box;
 }
 
 .option-item:active {
@@ -209,40 +205,248 @@
   border-color: #07c160;
   transform: scale(0.98);
   box-shadow: 0 2rpx 8rpx rgba(7, 193, 96, 0.2);
-  /* 确保点击效果不会覆盖选中状态 */
   z-index: 1;
 }
 
-/* 最终强化选中样式 - 使用极度明显的视觉效果 */
+/* 强化选中样式 - 明显的视觉反馈 */
 .option-selected, .option-selected:active {
   border-color: #07c160 !important;
   background-color: #e6f7f0 !important;
-  box-shadow: 0 6rpx 18rpx rgba(7, 193, 96, 0.4) !important;
-  transition: all 0.2s ease-in-out;
+  box-shadow: 0 6rpx 20rpx rgba(7, 193, 96, 0.5) !important;
+  transition: all 0.15s ease-in-out;
   border-width: 4rpx;
   transform: none !important;
   z-index: 10;
   border-style: solid !important;
+  padding: 22rpx; /* 微调内边距，抵消边框变宽 */
+}
+
+/* 添加选中动画效果 */
+@keyframes optionSelectedPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.option-selected {
+  animation: optionSelectedPulse 0.3s ease;
 }
 
 .option-marker {
-  width: 50rpx;
-  height: 50rpx;
+  width: 70rpx;
+  height: 70rpx;
   display: flex;
   justify-content: center;
   align-items: center;
   border-radius: 50%;
   background-color: #f0f0f0;
   color: #666;
-  font-size: 28rpx;
+  font-size: 32rpx;
   font-weight: bold;
   margin-right: 20rpx;
-  transition: background-color 0.3s ease;
+  transition: all 0.2s ease;
+  border: 2rpx solid #ddd;
 }
 
 .option-selected .option-marker {
   background-color: #07c160;
   color: #fff;
+  border-color: #07c160;
+  box-shadow: 0 0 0 8rpx rgba(7, 193, 96, 0.2);
+}
+
+/* 增强选项文本在选中状态下的显示 */
+.option-text {
+  flex: 1;
+  font-size: 28rpx;
+  transition: all 0.2s ease;
+}
+
+.option-selected .option-text {
+  color: #07c160;
+  font-weight: 500;
+}
+
+/* 强化选中标记样式 */
+.option-check {
+  position: absolute;
+  right: 20rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40rpx;
+  height: 40rpx;
+  background-color: #07c160;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: bold;
+  box-shadow: 0 2rpx 8rpx rgba(7, 193, 96, 0.3);
+}
+
+/* 答案对比相关样式 */
+.compare-btn {
+  flex: 1;
+  padding: 0;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  background-color: #f2f3f5;
+  color: #333;
+  border: none;
+}
+
+.compare-btn:active {
+  background-color: #e6e7e8;
+}
+
+.compare-btn:not([plain]) {
+  background-color: #1890ff;
+  color: #fff;
+}
+
+.answer-comparison {
+  background: #f8f8f8;
+  border-radius: 10rpx;
+  margin: 30rpx 0;
+  padding: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+  border: 1rpx solid #ddd;
+}
+
+.comparison-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 15rpx;
+  border-bottom: 1rpx solid #e8e8e8;
+  margin-bottom: 15rpx;
+}
+
+.comparison-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.comparison-status {
+  font-size: 26rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 10rpx;
+}
+
+.comparison-status.correct {
+  background: #f6ffed;
+  color: #52c41a;
+  border: 1rpx solid #b7eb8f;
+}
+
+.comparison-status.wrong {
+  background: #fff2f0;
+  color: #ff4d4f;
+  border: 1rpx solid #ffccc7;
+}
+
+.comparison-content {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.comparison-item {
+  display: flex;
+  align-items: center;
+}
+
+.comparison-label {
+  width: 160rpx;
+  font-size: 26rpx;
+  color: #666;
+  flex-shrink: 0;
+}
+
+.comparison-value {
+  flex: 1;
+  font-size: 26rpx;
+  color: #333;
+}
+
+.answer-tags,
+.correct-answer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.answer-tag {
+  background: #f0f0f0;
+  color: #666;
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  border: 1rpx solid #ddd;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.correct-answer-tag {
+  background: #e6f7ff;
+  color: #1890ff;
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  border: 1rpx solid #91d5ff;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.no-answer {
+  color: #999;
+  font-style: italic;
+}
+
+.explanation-section {
+  margin-top: 10rpx;
+  padding-top: 15rpx;
+  border-top: 1rpx dashed #e8e8e8;
+}
+
+.explanation-title {
+  font-weight: bold;
+  color: #333;
+  font-size: 26rpx;
+  margin-bottom: 10rpx;
+}
+
+.explanation-content {
+  color: #666;
+  font-size: 24rpx;
+  line-height: 1.5;
+  background: #fff;
+  padding: 15rpx;
+  border-radius: 6rpx;
+  border-left: 4rpx solid #1890ff;
 }
 
 .option-text {

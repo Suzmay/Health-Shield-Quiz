@@ -44,8 +44,7 @@ Page({
       questionCount: quiz.questionCount,
       estimatedTime: quiz.estimatedTime,
       passRate: quiz.passRate || 100,
-      playedCount: quiz.playedCount || 0,
-      coverImage: quiz.coverImage || '/image/quiz/default.png'
+      playedCount: quiz.playedCount || 0
     };
 
     this.setData({
@@ -68,8 +67,8 @@ Page({
     }
     return {
       title: this.data.quizInfo.title,
-      path: `/packageQuiz/pages/quiz/detail/detail?quizId=${this.data.quizInfo.id}`,
-      imageUrl: this.data.quizInfo.coverImage
+      path: `/packageQuiz/pages/quiz/detail/detail?quizId=${this.data.quizInfo.id}`
+      // 移除对coverImage的引用
     };
   }
 });

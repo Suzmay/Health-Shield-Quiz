@@ -70,12 +70,16 @@
           class="favorite-btn"
           data-id="{{item.id}}"
           bindtap="onFavoriteToggle"
+          catchtap="onFavoriteToggle"
         >
-          <icon 
-            type="{{favoriteMap[item.id] ? 'success' : 'heart'}}" 
-            size="24" 
-            color="{{favoriteMap[item.id] ? '#ff4757' : '#999'}}"
-          ></icon>
+          <image 
+            src="/image/knowledge/favourite.png" 
+            style="width: 40rpx; height: 40rpx; margin-bottom: 4rpx; opacity: {{favoriteMap[item.id] ? '1' : '0.5'}};"
+          ></image>
+          <text 
+            class="favorite-text"
+            style="color: {{favoriteMap[item.id] ? '#ff4757' : '#999'}}"
+          >{{favoriteMap[item.id] ? '已收藏' : '收藏'}}</text>
         </view>
       </view>
     </block>

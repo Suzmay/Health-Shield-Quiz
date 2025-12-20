@@ -201,6 +201,13 @@ Page({
     this.setData({
       userInfo: wx.getStorageSync('userInfo')
     });
+    
+    // 更新tabBar选中状态
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({
+        selected: 0
+      })
+    }
   },
 
   /**
@@ -321,6 +328,31 @@ Page({
 
   // 跳转到排行榜页
   goToRanking: function() {
+    // 检查登录状态
+    const app = getApp();
+    const userInfo = wx.getStorageSync('userInfo');
+    const isLoggedIn = app.globalData.isLoggedIn || !!userInfo;
+    
+    if (!isLoggedIn) {
+      // 未登录，显示提示并跳转到登录页面
+      wx.showModal({
+        title: '提示',
+        content: '查看排行榜需要先登录，是否立即登录？',
+        showCancel: true,
+        confirmText: '去登录',
+        cancelText: '取消',
+        success: (res) => {
+          if (res.confirm) {
+            wx.navigateTo({
+              url: '/pages/login/login?from=ranking'
+            });
+          }
+        }
+      });
+      return;
+    }
+    
+    // 已登录，跳转到排行榜页面
     wx.navigateTo({
       url: '/packageGame/pages/game/ranking/ranking'
     });
