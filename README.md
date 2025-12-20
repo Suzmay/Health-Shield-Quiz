@@ -1,9 +1,9 @@
-# 微信小程序示例
-微信小程序示例源码，欢迎扫描以下小程序码体验。
+# 肿瘤防治答题小程序
+这是一个专注于肿瘤防治知识普及的答题小程序项目。
+
+> 开发进度说明：目前已完成答题功能和知识文章内容展示部分，其他功能将在小程序上传并支持微信登录后继续完成开发。
 
 > 提示：请使用微信开发者工具或微信客户端 6.7.2 及以上版本运行。
-
-<img width="200" src="https://res.wx.qq.com/op_res/QqOF7ydl0dkpq-orpebXL-gBspr08VjoFOFGrWvKF9IULLhfT9XhnsSKlvc0gI8d">
 
 ## 使用
 
@@ -18,19 +18,16 @@ npm i
 使用[微信开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/download.html)打开该示例代码，云开发环境搭建请参考[云开发示例说明](https://github.com/wechat-miniprogram/miniprogram-demo/blob/master/miniprogram/page/cloud/README.md)。
 
 
-## 贡献
+## 项目结构
 
-如果你有 bug 反馈或其他任何建议，欢迎提 issue 给我们。
+项目主要包含以下功能模块：
+- 知识文章展示系统 (packageKnowledge)
+- 答题系统 (packageQuiz)
+- 对战游戏系统 (packageGame) - 待完成微信登录后开发
 
-如果你愿意一起来完善小程序示例，欢迎通过 PR 的方式贡献代码。为了保证代码风格的统一，在编写代码之前，请在项目根目录运行以下命令安装依赖：
+## 开发说明
 
-```
-npm install
-```
-同时，确保你的代码可以通过 Lint 检查：
-```
-npm run lint
-```
+如果你有 bug 反馈或功能建议，欢迎提交反馈。目前项目处于开发阶段，核心功能（答题和文章内容）已经实现，其他功能将在后续版本中逐步完善。
 
 ## 截图
 
